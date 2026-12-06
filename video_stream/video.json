@@ -1,0 +1,22 @@
+{
+  "videos": [
+    {
+      "id": 1,
+      "title": "Fire of water",
+      "url": "https://www.youtube.com/embed/W4YepOtPh2Q",
+      "type": "embed"
+    },
+    {
+      "id": 2,
+      "title": "Slam hard in",
+      "url": "https://rutube.ru/play/embed/05caed26e9f21efd388852b8d6df2088/",
+      "type": "embed"
+    },
+    {
+      "id": 3,
+      "title": "Pov cetral zone",
+      "url": "https://rumble.com/embed/v7h5aua/?pub=4",
+      "type": "embed"
+    }
+  ]
+}
