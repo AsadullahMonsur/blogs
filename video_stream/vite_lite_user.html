@@ -1,2315 +1,2315 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ViteLite - the Video Site Link Exporter</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ViteLite - the Video Site Link Exporter</title>
+
+    <!-- Apply saved theme before first paint (no flash) -->
+    <script>
+      try {
+        var t = localStorage.getItem("vite_lite_theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+
+    <style>
+      /* =================================
+           GLOBAL VARIABLES - SIZE, SPACING, MOTION
+        ================================= */
 
-  <!-- Apply saved theme before first paint (no flash) -->
-  <script>
-    try {
-      var t = localStorage.getItem("vite_lite_theme");
-      if (t) document.documentElement.setAttribute("data-theme", t);
-    } catch (e) {}
-  </script>
-
-  <style>
-    /* =================================
-         GLOBAL VARIABLES - SIZE, SPACING, MOTION
-      ================================= */
-
-    :root {
-      --card-width: 475px;
-      --card-height: 372px;
-      --video-height: 312px;
-      --ad-height: 60px;
-      --banner-height: 40px;
-      --card-radius: 14px;
-
-      --column-gap: 36px;
-      --row-gap: 36px;
-      --desktop-sidebar: 100px;
-      --mobile-sidebar: 12px;
-
-      --topbar-height: 96px;
-      --footer-height: 64px;
-      --bar-padding: 28px;
-      --bar-gap: 20px;
-      --control-height: 44px;
-      --control-radius: 12px;
-      --brand-height: 54px;
-
-      --font-main:
-        "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-      --speed-fast: 0.18s;
-      --speed-slow: 18s;
-    }
-
-    /* =================================
-         THEMES - COLOR VARIABLES ONLY
-         (attribute selectors, so a theme button can preview its own theme)
-      ================================= */
-
-    :root,
-    [data-theme="dark"] {
-      --scheme: dark;
-      --bg: #0b0d14;
-      --surface: #161a25;
-      --surface-2: #1f2433;
-      --border: #2a3042;
-      --text: #e8ebf5;
-      --muted: #8b93a8;
-      --accent: #7c6cff;
-      --accent-2: #22d3ee;
-      --on-accent: #0b0d14;
-      --topbar-bg: rgba(14, 17, 26, 0.78);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-      --blob-opacity: 0.38;
-    }
-
-    [data-theme="light"] {
-      --scheme: light;
-      --bg: #f1f3fa;
-      --surface: #ffffff;
-      --surface-2: #e9ecf6;
-      --border: #d9deec;
-      --text: #151a2c;
-      --muted: #5d667c;
-      --accent: #4f46e5;
-      --accent-2: #0ea5e9;
-      --on-accent: #ffffff;
-      --topbar-bg: rgba(255, 255, 255, 0.8);
-      --shadow: 0 12px 28px rgba(40, 50, 90, 0.15);
-      --blob-opacity: 0.28;
-    }
-
-    [data-theme="midnight"] {
-      --scheme: dark;
-      --bg: #060e1f;
-      --surface: #0e1b33;
-      --surface-2: #14264a;
-      --border: #1e3357;
-      --text: #e3f0ff;
-      --muted: #7f9bc0;
-      --accent: #38bdf8;
-      --accent-2: #6366f1;
-      --on-accent: #04101f;
-      --topbar-bg: rgba(8, 18, 38, 0.8);
-      --shadow: 0 12px 32px rgba(0, 10, 30, 0.6);
-      --blob-opacity: 0.4;
-    }
-
-    [data-theme="emerald"] {
-      --scheme: dark;
-      --bg: #06140f;
-      --surface: #0e2119;
-      --surface-2: #153027;
-      --border: #1b3d2f;
-      --text: #e4f7ee;
-      --muted: #7fae98;
-      --accent: #34d399;
-      --accent-2: #a3e635;
-      --on-accent: #04140d;
-      --topbar-bg: rgba(7, 24, 18, 0.8);
-      --shadow: 0 12px 32px rgba(0, 15, 8, 0.6);
-      --blob-opacity: 0.36;
-    }
-
-    [data-theme="sunset"] {
-      --scheme: dark;
-      --bg: #170b0b;
-      --surface: #2a1414;
-      --surface-2: #3a1c1b;
-      --border: #4a2423;
-      --text: #fdeee4;
-      --muted: #c49a88;
-      --accent: #fb923c;
-      --accent-2: #f43f5e;
-      --on-accent: #1d0a05;
-      --topbar-bg: rgba(32, 14, 13, 0.8);
-      --shadow: 0 12px 32px rgba(20, 4, 2, 0.6);
-      --blob-opacity: 0.38;
-    }
-
-    [data-theme="purple"] {
-      --scheme: dark;
-      --bg: #0f0a1e;
-      --surface: #1c1233;
-      --surface-2: #281a47;
-      --border: #36245e;
-      --text: #f1e9ff;
-      --muted: #a794cc;
-      --accent: #c084fc;
-      --accent-2: #f472b6;
-      --on-accent: #1a0b2e;
-      --topbar-bg: rgba(22, 13, 42, 0.8);
-      --shadow: 0 12px 32px rgba(10, 2, 24, 0.6);
-      --blob-opacity: 0.4;
-    }
-
-    /* =================================
-         GLOBAL RESET
-      ================================= */
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      color-scheme: var(--scheme);
-    }
-
-    html,
-    body {
-      width: 100%;
-      min-height: 100%;
-      margin: 0;
-    }
-
-    body {
-      padding: calc(var(--topbar-height) + 32px) 0
-        calc(var(--footer-height) + 32px);
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font-main);
-      transition:
-        background var(--speed-fast),
-        color var(--speed-fast);
-    }
-
-    button,
-    input,
-    a {
-      font: inherit;
-      color: inherit;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    /* =================================
-         ANIMATED BACKGROUND (CSS only)
-      ================================= */
-
-    .bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .bg::before,
-    .bg::after {
-      content: "";
-      position: absolute;
-      width: 60vmax;
-      height: 60vmax;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: var(--blob-opacity);
-      will-change: transform;
-    }
-
-    .bg::before {
-      top: -20vmax;
-      left: -10vmax;
-      background: radial-gradient(circle, var(--accent), transparent 65%);
-      animation: drift_a var(--speed-slow) ease-in-out infinite alternate;
-    }
-
-    .bg::after {
-      bottom: -25vmax;
-      right: -15vmax;
-      background: radial-gradient(circle, var(--accent-2), transparent 65%);
-      animation: drift_b calc(var(--speed-slow) * 1.3) ease-in-out infinite
-        alternate;
-    }
-
-    .bg-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 56px 56px;
-      opacity: 0.22;
-      -webkit-mask-image: radial-gradient(
-        ellipse at center,
-        #000 20%,
-        transparent 75%
-      );
-      mask-image: radial-gradient(
-        ellipse at center,
-        #000 20%,
-        transparent 75%
-      );
-    }
-
-    @keyframes drift_a {
-      to {
-        transform: translate(35vmax, 22vmax) scale(1.2);
-      }
-    }
-
-    @keyframes drift_b {
-      to {
-        transform: translate(-32vmax, -20vmax) scale(1.15);
-      }
-    }
-
-    /* =================================
-         TOP BAR - ALWAYS VISIBLE (96px)
-         Desktop: brand | search | stats | actions
-      ================================= */
-
-    .top-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      height: var(--topbar-height);
-
-      display: grid;
-      grid-template-columns: auto minmax(160px, 1fr) auto auto;
-      grid-template-areas: "brand search stats actions";
-      align-items: center;
-      column-gap: var(--bar-gap);
-      padding: 0 var(--bar-padding);
-
-      background: var(--topbar-bg);
-      border-bottom: 1px solid var(--border);
-      -webkit-backdrop-filter: blur(16px) saturate(1.4);
-      backdrop-filter: blur(16px) saturate(1.4);
-    }
-
-    .top-bar::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 2px;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        var(--accent),
-        var(--accent-2),
-        transparent
-      );
-      background-size: 200% 100%;
-      animation: shimmer 6s linear infinite;
-    }
-
-    @keyframes shimmer {
-      to {
-        background-position: -200% 0;
-      }
-    }
-
-    /* ---- Animated title (SVG, not a link) ----
-         Endless 11 second loop: the outline is written, liquid rises and fills the letters,
-         holds, drains, the outline is un-written, then it starts again (SMIL).
-         Without SMIL support the letters simply show filled. */
-
-    .brand {
-      grid-area: brand;
-      display: flex;
-      align-items: center;
-      min-width: 0;
-      user-select: none;
-    }
-
-    .brand-title {
-      display: block;
-      height: var(--brand-height);
-      width: auto;
-      overflow: visible;
-    }
-
-    .brand-title .outline {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 1.2;
-      stroke-linejoin: round;
-    }
-
-    /* ---- Search ---- */
-
-    .search-wrap {
-      grid-area: search;
-      position: relative;
-      width: 100%;
-      max-width: 560px;
-      justify-self: center;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      width: 18px;
-      height: 18px;
-      transform: translateY(-50%);
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .search {
-      display: block;
-      width: 100%;
-      height: var(--control-height);
-      padding: 0 16px 0 42px;
-
-      -webkit-appearance: none;
-      appearance: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--control-radius);
-      outline: none;
-      transition:
-        border-color var(--speed-fast),
-        box-shadow var(--speed-fast);
-    }
-
-    .search::placeholder {
-      color: var(--muted);
-    }
-
-    .search:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
-    }
-
-    /* ---- Stats ---- */
-
-    .stats {
-      grid-area: stats;
-      display: flex;
-      gap: 10px;
-    }
-
-    .stat {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-width: 96px;
-      padding: 6px 14px;
-      line-height: 1.25;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--control-radius);
-      white-space: nowrap;
-    }
-
-    .stat-value {
-      font-size: 17px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stat-label {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .live-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      margin-right: 6px;
-      border-radius: 50%;
-      background: #22c55e;
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
-      }
-      70%,
-      100% {
-        box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
-      }
-    }
-
-    /* ---- Buttons ---- */
-
-    .actions {
-      grid-area: actions;
-      display: flex;
-      gap: 10px;
-    }
-
-    .btn {
-      height: var(--control-height);
-      padding: 0 18px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--control-radius);
-      cursor: pointer;
-      text-decoration: none;
-      white-space: nowrap;
-      transition:
-        transform var(--speed-fast),
-        border-color var(--speed-fast);
-    }
-
-    .btn:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border-color: transparent;
-      color: var(--on-accent);
-      font-weight: 600;
-    }
-
-    /* =================================
-         VIDEO GALLERY (cards rendered by script, 20 per page)
-      ================================= */
-
-    .video-gallery {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, var(--card-width));
-      justify-content: center;
-      column-gap: var(--column-gap);
-      row-gap: var(--row-gap);
-      padding-left: var(--desktop-sidebar);
-      padding-right: var(--desktop-sidebar);
-    }
-
-    .video-card {
-      width: var(--card-width);
-      height: var(--card-height);
-      overflow: hidden;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--card-radius);
-      box-shadow: var(--shadow);
-      transition:
-        transform var(--speed-fast),
-        border-color var(--speed-fast),
-        box-shadow var(--speed-fast);
-    }
-
-    .video-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-      box-shadow:
-        var(--shadow),
-        0 0 28px -8px var(--accent);
-    }
-
-    .video-player {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      object-fit: contain;
-      background: #000;
-    }
-
-    /* Banner on top of every video: serial | title (shrinks to fit) | Watch on Platform */
-    .card-banner {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      height: var(--banner-height);
-      padding: 0 10px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .serial {
-      flex: none;
-      min-width: 28px;
-      height: 22px;
-      padding: 0 7px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--on-accent);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border-radius: 7px;
-    }
-
-    .card-title {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.2;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
-
-    /* when even the smallest single-line size is too wide: two small lines */
-    .card-title.two {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
-      font-size: 11px;
-      line-height: 1.15;
-      white-space: normal;
-    }
-
-    .watch-btn {
-      flex: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 28px;
-      padding: 0 12px;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 1;
-      white-space: nowrap;
-      color: var(--text);
-      text-decoration: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      transition:
-        background var(--speed-fast),
-        border-color var(--speed-fast),
-        color var(--speed-fast),
-        transform var(--speed-fast);
-    }
-
-    .watch-btn:hover,
-    .watch-btn:focus-visible {
-      color: var(--on-accent);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border-color: transparent;
-      transform: translateY(-1px);
-    }
-
-    .yt-poster {
-      position: relative;
-      display: block;
-      width: 100%;
-      height: 100%;
-      padding: 0;
-      overflow: hidden;
-      border: 0;
-      cursor: pointer;
-      background: #000;
-    }
-
-    .yt-poster img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.92;
-      transition:
-        opacity var(--speed-fast),
-        transform 0.35s;
-    }
-
-    .yt-poster:hover img,
-    .yt-poster:focus-visible img {
-      opacity: 1;
-      transform: scale(1.03);
-    }
-
-    .yt-play {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 58px;
-      height: 58px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform: translate(-50%, -50%);
-      color: var(--on-accent);
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border-radius: 50%;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      transition: transform var(--speed-fast);
-    }
-
-    .yt-play svg {
-      margin-left: 3px;
-    }
-
-    .yt-poster:hover .yt-play {
-      transform: translate(-50%, -50%) scale(1.1);
-    }
-
-    .yt-note {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 8px;
-      font-size: 11.5px;
-      text-align: left;
-      color: #fff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
-    }
-
-    /* the player fills what is left under the banner */
-    .player-wrap {
-      height: calc(var(--video-height) - var(--banner-height));
-      background: #000;
-    }
-
-
-    /* Ad area under each card (ads come from ads.json) */
-    .ad-bar {
-      width: 100%;
-      height: var(--ad-height);
-      overflow: hidden;
-      background: var(--surface-2);
-    }
-
-    .ad-frame {
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .empty {
-      grid-column: 1 / -1;
-      padding: 80px 0;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    /* =================================
-         FOOTER - ALWAYS VISIBLE, CURSOR PAGINATION
-      ================================= */
-
-    .site-footer {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      height: var(--footer-height);
-
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 0 var(--bar-padding);
-
-      background: var(--topbar-bg);
-      border-top: 1px solid var(--border);
-      -webkit-backdrop-filter: blur(16px);
-      backdrop-filter: blur(16px);
-    }
-
-    .footer-info {
-      color: var(--muted);
-      font-size: 13.5px;
-      white-space: nowrap;
-    }
-
-    .pager {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .page-gap {
-      color: var(--muted);
-      padding: 0 2px;
-    }
-
-    .page-btn {
-      min-width: 40px;
-      height: 40px;
-      padding: 0 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      cursor: pointer;
-      transition:
-        transform var(--speed-fast),
-        border-color var(--speed-fast);
-    }
-
-    .page-btn:hover:not(:disabled) {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-
-    .page-btn[aria-current="page"] {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border-color: transparent;
-      color: var(--on-accent);
-      font-weight: 700;
-    }
-
-    .page-btn:disabled {
-      opacity: 0.4;
-      cursor: default;
-    }
-
-    /* =================================
-         OVERLAY PAGES: themes (#themes), admin sign in, admin panel
-      ================================= */
-
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: none;
-      place-items: center;
-      padding: 16px;
-      background: color-mix(in srgb, var(--bg) 78%, transparent);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-    }
-
-    .overlay:target,
-    .overlay.open {
-      display: grid;
-    }
-
-    .overlay-panel {
-      width: min(760px, 100%);
-      max-height: 100%;
-      overflow: auto;
-      padding: 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: var(--shadow);
-      animation: pop var(--speed-fast) ease-out;
-    }
-
-    @keyframes pop {
-      from {
-        transform: scale(0.96);
-        opacity: 0;
-      }
-    }
-
-    .overlay-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 6px;
-    }
-
-    .overlay-head h2 {
-      margin: 0;
-      font-size: 22px;
-    }
-
-    .overlay-hint {
-      margin: 0 0 20px;
-      color: var(--muted);
-    }
-
-    .theme-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 16px;
-    }
-
-    /* each button carries its own data-theme, so it shows its own colors */
-    .theme-option {
-      padding: 14px;
-      text-align: left;
-      cursor: pointer;
-      color: var(--text);
-      background: var(--bg);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      transition:
-        transform var(--speed-fast),
-        border-color var(--speed-fast);
-    }
-
-    .theme-option:hover {
-      transform: translateY(-3px);
-    }
-
-    .theme-option[aria-pressed="true"] {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
-    }
-
-    .theme-preview {
-      height: 64px;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      background:
-        linear-gradient(135deg, var(--accent), var(--accent-2)) left 10px top
-          10px / 46% 14px no-repeat,
-        linear-gradient(var(--surface-2), var(--surface-2)) left 10px top
-          32px / 70% 10px no-repeat,
-        var(--surface);
-    }
-
-    .theme-name {
-      font-weight: 600;
-    }
-
-
-    /* =================================
-         TABLET (640px - 1023px)
-         row 1: brand | stats | actions     row 2: search
-      ================================= */
-
-    @media (max-width: 1023px) {
       :root {
-        --bar-padding: var(--mobile-sidebar);
-        --control-height: 36px;
-        --brand-height: 40px;
+        --card-width: 475px;
+        --card-height: 372px;
+        --video-height: 312px;
+        --ad-height: 60px;
+        --banner-height: 40px;
+        --card-radius: 14px;
+
+        --column-gap: 36px;
+        --row-gap: 36px;
+        --desktop-sidebar: 100px;
+        --mobile-sidebar: 12px;
+
+        --topbar-height: 96px;
+        --footer-height: 64px;
+        --bar-padding: 28px;
+        --bar-gap: 20px;
+        --control-height: 44px;
+        --control-radius: 12px;
+        --brand-height: 54px;
+
+        --font-main:
+          "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+        --speed-fast: 0.18s;
+        --speed-slow: 18s;
       }
+
+      /* =================================
+           THEMES - COLOR VARIABLES ONLY
+           (attribute selectors, so a theme button can preview its own theme)
+        ================================= */
+
+      :root,
+      [data-theme="dark"] {
+        --scheme: dark;
+        --bg: #0b0d14;
+        --surface: #161a25;
+        --surface-2: #1f2433;
+        --border: #2a3042;
+        --text: #e8ebf5;
+        --muted: #8b93a8;
+        --accent: #7c6cff;
+        --accent-2: #22d3ee;
+        --on-accent: #0b0d14;
+        --topbar-bg: rgba(14, 17, 26, 0.78);
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        --blob-opacity: 0.38;
+      }
+
+      [data-theme="light"] {
+        --scheme: light;
+        --bg: #f1f3fa;
+        --surface: #ffffff;
+        --surface-2: #e9ecf6;
+        --border: #d9deec;
+        --text: #151a2c;
+        --muted: #5d667c;
+        --accent: #4f46e5;
+        --accent-2: #0ea5e9;
+        --on-accent: #ffffff;
+        --topbar-bg: rgba(255, 255, 255, 0.8);
+        --shadow: 0 12px 28px rgba(40, 50, 90, 0.15);
+        --blob-opacity: 0.28;
+      }
+
+      [data-theme="midnight"] {
+        --scheme: dark;
+        --bg: #060e1f;
+        --surface: #0e1b33;
+        --surface-2: #14264a;
+        --border: #1e3357;
+        --text: #e3f0ff;
+        --muted: #7f9bc0;
+        --accent: #38bdf8;
+        --accent-2: #6366f1;
+        --on-accent: #04101f;
+        --topbar-bg: rgba(8, 18, 38, 0.8);
+        --shadow: 0 12px 32px rgba(0, 10, 30, 0.6);
+        --blob-opacity: 0.4;
+      }
+
+      [data-theme="emerald"] {
+        --scheme: dark;
+        --bg: #06140f;
+        --surface: #0e2119;
+        --surface-2: #153027;
+        --border: #1b3d2f;
+        --text: #e4f7ee;
+        --muted: #7fae98;
+        --accent: #34d399;
+        --accent-2: #a3e635;
+        --on-accent: #04140d;
+        --topbar-bg: rgba(7, 24, 18, 0.8);
+        --shadow: 0 12px 32px rgba(0, 15, 8, 0.6);
+        --blob-opacity: 0.36;
+      }
+
+      [data-theme="sunset"] {
+        --scheme: dark;
+        --bg: #170b0b;
+        --surface: #2a1414;
+        --surface-2: #3a1c1b;
+        --border: #4a2423;
+        --text: #fdeee4;
+        --muted: #c49a88;
+        --accent: #fb923c;
+        --accent-2: #f43f5e;
+        --on-accent: #1d0a05;
+        --topbar-bg: rgba(32, 14, 13, 0.8);
+        --shadow: 0 12px 32px rgba(20, 4, 2, 0.6);
+        --blob-opacity: 0.38;
+      }
+
+      [data-theme="purple"] {
+        --scheme: dark;
+        --bg: #0f0a1e;
+        --surface: #1c1233;
+        --surface-2: #281a47;
+        --border: #36245e;
+        --text: #f1e9ff;
+        --muted: #a794cc;
+        --accent: #c084fc;
+        --accent-2: #f472b6;
+        --on-accent: #1a0b2e;
+        --topbar-bg: rgba(22, 13, 42, 0.8);
+        --shadow: 0 12px 32px rgba(10, 2, 24, 0.6);
+        --blob-opacity: 0.4;
+      }
+
+      /* =================================
+           GLOBAL RESET
+        ================================= */
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        color-scheme: var(--scheme);
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+      }
+
+      body {
+        padding: calc(var(--topbar-height) + 32px) 0
+          calc(var(--footer-height) + 32px);
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-main);
+        transition:
+          background var(--speed-fast),
+          color var(--speed-fast);
+      }
+
+      button,
+      input,
+      a {
+        font: inherit;
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* =================================
+           ANIMATED BACKGROUND (CSS only)
+        ================================= */
+
+      .bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .bg::before,
+      .bg::after {
+        content: "";
+        position: absolute;
+        width: 60vmax;
+        height: 60vmax;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: var(--blob-opacity);
+        will-change: transform;
+      }
+
+      .bg::before {
+        top: -20vmax;
+        left: -10vmax;
+        background: radial-gradient(circle, var(--accent), transparent 65%);
+        animation: drift_a var(--speed-slow) ease-in-out infinite alternate;
+      }
+
+      .bg::after {
+        bottom: -25vmax;
+        right: -15vmax;
+        background: radial-gradient(circle, var(--accent-2), transparent 65%);
+        animation: drift_b calc(var(--speed-slow) * 1.3) ease-in-out infinite
+          alternate;
+      }
+
+      .bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(var(--border) 1px, transparent 1px),
+          linear-gradient(90deg, var(--border) 1px, transparent 1px);
+        background-size: 56px 56px;
+        opacity: 0.22;
+        -webkit-mask-image: radial-gradient(
+          ellipse at center,
+          #000 20%,
+          transparent 75%
+        );
+        mask-image: radial-gradient(
+          ellipse at center,
+          #000 20%,
+          transparent 75%
+        );
+      }
+
+      @keyframes drift_a {
+        to {
+          transform: translate(35vmax, 22vmax) scale(1.2);
+        }
+      }
+
+      @keyframes drift_b {
+        to {
+          transform: translate(-32vmax, -20vmax) scale(1.15);
+        }
+      }
+
+      /* =================================
+           TOP BAR - ALWAYS VISIBLE (96px)
+           Desktop: brand | search | stats | actions
+        ================================= */
 
       .top-bar {
-        grid-template-columns: auto 1fr auto;
-        grid-template-areas:
-          "brand stats actions"
-          "search search search";
-        grid-template-rows: 1fr 1fr;
-        column-gap: 12px;
-        row-gap: 6px;
-        padding-top: 8px;
-        padding-bottom: 8px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        height: var(--topbar-height);
+
+        display: grid;
+        grid-template-columns: auto minmax(160px, 1fr) auto auto;
+        grid-template-areas: "brand search stats actions";
+        align-items: center;
+        column-gap: var(--bar-gap);
+        padding: 0 var(--bar-padding);
+
+        background: var(--topbar-bg);
+        border-bottom: 1px solid var(--border);
+        -webkit-backdrop-filter: blur(16px) saturate(1.4);
+        backdrop-filter: blur(16px) saturate(1.4);
       }
 
-      .stats {
+      .top-bar::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--accent),
+          var(--accent-2),
+          transparent
+        );
+        background-size: 200% 100%;
+        animation: shimmer 6s linear infinite;
+      }
+
+      @keyframes shimmer {
+        to {
+          background-position: -200% 0;
+        }
+      }
+
+      /* ---- Animated title (SVG, not a link) ----
+           Endless 11 second loop: the outline is written, liquid rises and fills the letters,
+           holds, drains, the outline is un-written, then it starts again (SMIL).
+           Without SMIL support the letters simply show filled. */
+
+      .brand {
+        grid-area: brand;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        user-select: none;
+      }
+
+      .brand-title {
+        display: block;
+        height: var(--brand-height);
+        width: auto;
+        overflow: visible;
+      }
+
+      .brand-title .outline {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 1.2;
+        stroke-linejoin: round;
+      }
+
+      /* ---- Search ---- */
+
+      .search-wrap {
+        grid-area: search;
+        position: relative;
+        width: 100%;
+        max-width: 560px;
         justify-self: center;
       }
 
+      .search-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        width: 18px;
+        height: 18px;
+        transform: translateY(-50%);
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      .search {
+        display: block;
+        width: 100%;
+        height: var(--control-height);
+        padding: 0 16px 0 42px;
+
+        -webkit-appearance: none;
+        appearance: none;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--control-radius);
+        outline: none;
+        transition:
+          border-color var(--speed-fast),
+          box-shadow var(--speed-fast);
+      }
+
+      .search::placeholder {
+        color: var(--muted);
+      }
+
+      .search:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+      }
+
+      /* ---- Stats ---- */
+
+      .stats {
+        grid-area: stats;
+        display: flex;
+        gap: 10px;
+      }
+
       .stat {
-        min-width: 0;
-        padding: 2px 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 96px;
+        padding: 6px 14px;
+        line-height: 1.25;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--control-radius);
+        white-space: nowrap;
       }
 
       .stat-value {
-        font-size: 15px;
+        font-size: 17px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
       }
 
       .stat-label {
-        font-size: 10.5px;
+        font-size: 11.5px;
+        color: var(--muted);
       }
 
-      .search-wrap {
-        max-width: none;
+      .live-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 6px;
+        border-radius: 50%;
+        background: #22c55e;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+        }
+        70%,
+        100% {
+          box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+        }
+      }
+
+      /* ---- Buttons ---- */
+
+      .actions {
+        grid-area: actions;
+        display: flex;
+        gap: 10px;
       }
 
       .btn {
-        padding: 0 14px;
+        height: var(--control-height);
+        padding: 0 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--control-radius);
+        cursor: pointer;
+        text-decoration: none;
+        white-space: nowrap;
+        transition:
+          transform var(--speed-fast),
+          border-color var(--speed-fast);
       }
 
+      .btn:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border-color: transparent;
+        color: var(--on-accent);
+        font-weight: 600;
+      }
+
+      /* =================================
+           VIDEO GALLERY (cards rendered by script, 20 per page)
+        ================================= */
+
       .video-gallery {
-        grid-template-columns: minmax(0, 1fr);
-        padding-left: var(--mobile-sidebar);
-        padding-right: var(--mobile-sidebar);
-        column-gap: 0;
-        row-gap: 24px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, var(--card-width));
+        justify-content: center;
+        column-gap: var(--column-gap);
+        row-gap: var(--row-gap);
+        padding-left: var(--desktop-sidebar);
+        padding-right: var(--desktop-sidebar);
       }
 
       .video-card {
+        width: var(--card-width);
+        height: var(--card-height);
+        overflow: hidden;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--card-radius);
+        box-shadow: var(--shadow);
+        transition:
+          transform var(--speed-fast),
+          border-color var(--speed-fast),
+          box-shadow var(--speed-fast);
+      }
+
+      .video-card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+        box-shadow:
+          var(--shadow),
+          0 0 28px -8px var(--accent);
+      }
+
+      .video-player {
+        display: block;
         width: 100%;
+        height: 100%;
+        border: 0;
+        object-fit: contain;
+        background: #000;
+      }
+
+      /* Banner on top of every video: serial | title (shrinks to fit) | Watch on Platform */
+      .card-banner {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: var(--banner-height);
+        padding: 0 10px;
+        background: var(--surface-2);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .serial {
+        flex: none;
+        min-width: 28px;
+        height: 22px;
+        padding: 0 7px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--on-accent);
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border-radius: 7px;
+      }
+
+      .card-title {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+
+      /* when even the smallest single-line size is too wide: two small lines */
+      .card-title.two {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        font-size: 11px;
+        line-height: 1.15;
+        white-space: normal;
+      }
+
+      .watch-btn {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 28px;
+        padding: 0 12px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+        color: var(--text);
+        text-decoration: none;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        transition:
+          background var(--speed-fast),
+          border-color var(--speed-fast),
+          color var(--speed-fast),
+          transform var(--speed-fast);
+      }
+
+      .watch-btn:hover,
+      .watch-btn:focus-visible {
+        color: var(--on-accent);
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border-color: transparent;
+        transform: translateY(-1px);
+      }
+
+      .yt-poster {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        cursor: pointer;
+        background: #000;
+      }
+
+      .yt-poster img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.92;
+        transition:
+          opacity var(--speed-fast),
+          transform 0.35s;
+      }
+
+      .yt-poster:hover img,
+      .yt-poster:focus-visible img {
+        opacity: 1;
+        transform: scale(1.03);
+      }
+
+      .yt-play {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 58px;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: translate(-50%, -50%);
+        color: var(--on-accent);
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border-radius: 50%;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+        transition: transform var(--speed-fast);
+      }
+
+      .yt-play svg {
+        margin-left: 3px;
+      }
+
+      .yt-poster:hover .yt-play {
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+
+      .yt-note {
+        position: absolute;
+        left: 10px;
+        right: 10px;
+        bottom: 8px;
+        font-size: 11.5px;
+        text-align: left;
+        color: #fff;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+      }
+
+      /* the player fills what is left under the banner */
+      .player-wrap {
+        height: calc(var(--video-height) - var(--banner-height));
+        background: #000;
+      }
+
+      
+      /* Ad area under each card (ads come from ads.json) */
+      .ad-bar {
+        width: 100%;
+        height: var(--ad-height);
+        overflow: hidden;
+        background: var(--surface-2);
+      }
+
+      .ad-frame {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .empty {
+        grid-column: 1 / -1;
+        padding: 80px 0;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      /* =================================
+           FOOTER - ALWAYS VISIBLE, CURSOR PAGINATION
+        ================================= */
+
+      .site-footer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        height: var(--footer-height);
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 0 var(--bar-padding);
+
+        background: var(--topbar-bg);
+        border-top: 1px solid var(--border);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
       }
 
       .footer-info {
-        display: none;
+        color: var(--muted);
+        font-size: 13.5px;
+        white-space: nowrap;
       }
 
       .pager {
-        width: 100%;
-        justify-content: center;
-      }
-    }
-
-    /* =================================
-         PHONE (up to 639px)
-         row 1: brand | actions     row 2: search | stats
-      ================================= */
-
-    @media (max-width: 639px) {
-      .top-bar {
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-areas:
-          "brand actions"
-          "search stats";
+        display: flex;
+        align-items: center;
+        gap: 8px;
       }
 
-      .stats {
-        justify-self: end;
-        gap: 6px;
-      }
-
-      .stat {
-        padding: 2px 8px;
-      }
-
-      .stat-value {
-        font-size: 14px;
-      }
-
-      .stat-label {
-        font-size: 9.5px;
-      }
-
-      .actions {
-        gap: 6px;
-      }
-
-      .btn {
-        padding: 0 12px;
-      }
-
-      .hide-sm {
-        display: none;
-      }
-
-      .pager {
-        gap: 4px;
+      .page-gap {
+        color: var(--muted);
+        padding: 0 2px;
       }
 
       .page-btn {
-        min-width: 32px;
-        height: 36px;
-        padding: 0 6px;
+        min-width: 40px;
+        height: 40px;
+        padding: 0 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        transition:
+          transform var(--speed-fast),
+          border-color var(--speed-fast);
+      }
+
+      .page-btn:hover:not(:disabled) {
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .page-btn[aria-current="page"] {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        border-color: transparent;
+        color: var(--on-accent);
+        font-weight: 700;
+      }
+
+      .page-btn:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+
+      /* =================================
+           OVERLAY PAGES: themes (#themes), admin sign in, admin panel
+        ================================= */
+
+      .overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: none;
+        place-items: center;
+        padding: 16px;
+        background: color-mix(in srgb, var(--bg) 78%, transparent);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+
+      .overlay:target,
+      .overlay.open {
+        display: grid;
       }
 
       .overlay-panel {
-        padding: 16px;
+        width: min(760px, 100%);
+        max-height: 100%;
+        overflow: auto;
+        padding: 24px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        animation: pop var(--speed-fast) ease-out;
       }
 
-
-    }
-
-    @media (max-width: 479px) {
-      .watch-long {
-        display: none;
+      @keyframes pop {
+        from {
+          transform: scale(0.96);
+          opacity: 0;
+        }
       }
-    }
 
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation: none !important;
-        transition: none !important;
+      .overlay-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 6px;
       }
-    }
-  </style>
-</head>
 
-<body>
-<script type="application/json" id="vite_lite_embedded" th:inline="none">{"videos":[{"id":1,"title":"Farts","url":"https://www.youtube.com/embed/H6EceDF5ltc?si=nOwjZBiYBeJVAB2A","type":"embed"},{"id":2,"title":"Slams","url":"https://www.youtube.com/embed/SJmBEVVhdEA?si=gi0xdw2HJ6vi23nJ","type":"embed"},{"id":3,"title":"Dhoro Shekih Mujib, Pitau Jia","url":"https://www.youtube.com/embed/U2uB0NYqGas?si=6D5hgMDaiVb3BlXN","type":"embed"}],"ads":[{"id":1,"name":"Ads","html":"\u003cscript>\n  atOptions = {\n    'key' : '0e5334affec07316e853172b55388b22',\n    'format' : 'iframe',\n    'height' : 50,\n    'width' : 320,\n    'params' : {}\n  };\n\u003c/script>\n\u003cscript data-cfasync=\"false\" src=\"https://bicea.org/22/0e5334affec07316e853172b55388b22\">\u003c/script>","enabled":true}],"site":{"title":"ViteLite - the Video Site Link Exporter","database_url":"http://160.250.222.211:7653/api/sites/ygtrqpK99WL4PUyHoN4bwA","page_file":"vite_lite_user.html"}}</script>
+      .overlay-head h2 {
+        margin: 0;
+        font-size: 22px;
+      }
 
-<!-- ANIMATED BACKGROUND -->
-<div class="bg" aria-hidden="true"><div class="bg-grid"></div></div>
+      .overlay-hint {
+        margin: 0 0 20px;
+        color: var(--muted);
+      }
 
-<!-- =================================
- TOP BAR (96px, always visible)
+      .theme-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+      }
+
+      /* each button carries its own data-theme, so it shows its own colors */
+      .theme-option {
+        padding: 14px;
+        text-align: left;
+        cursor: pointer;
+        color: var(--text);
+        background: var(--bg);
+        border: 2px solid var(--border);
+        border-radius: 14px;
+        transition:
+          transform var(--speed-fast),
+          border-color var(--speed-fast);
+      }
+
+      .theme-option:hover {
+        transform: translateY(-3px);
+      }
+
+      .theme-option[aria-pressed="true"] {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+      }
+
+      .theme-preview {
+        height: 64px;
+        margin-bottom: 12px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background:
+          linear-gradient(135deg, var(--accent), var(--accent-2)) left 10px top
+            10px / 46% 14px no-repeat,
+          linear-gradient(var(--surface-2), var(--surface-2)) left 10px top
+            32px / 70% 10px no-repeat,
+          var(--surface);
+      }
+
+      .theme-name {
+        font-weight: 600;
+      }
+
+      
+      /* =================================
+           TABLET (640px - 1023px)
+           row 1: brand | stats | actions     row 2: search
+        ================================= */
+
+      @media (max-width: 1023px) {
+        :root {
+          --bar-padding: var(--mobile-sidebar);
+          --control-height: 36px;
+          --brand-height: 40px;
+        }
+
+        .top-bar {
+          grid-template-columns: auto 1fr auto;
+          grid-template-areas:
+            "brand stats actions"
+            "search search search";
+          grid-template-rows: 1fr 1fr;
+          column-gap: 12px;
+          row-gap: 6px;
+          padding-top: 8px;
+          padding-bottom: 8px;
+        }
+
+        .stats {
+          justify-self: center;
+        }
+
+        .stat {
+          min-width: 0;
+          padding: 2px 12px;
+        }
+
+        .stat-value {
+          font-size: 15px;
+        }
+
+        .stat-label {
+          font-size: 10.5px;
+        }
+
+        .search-wrap {
+          max-width: none;
+        }
+
+        .btn {
+          padding: 0 14px;
+        }
+
+        .video-gallery {
+          grid-template-columns: minmax(0, 1fr);
+          padding-left: var(--mobile-sidebar);
+          padding-right: var(--mobile-sidebar);
+          column-gap: 0;
+          row-gap: 24px;
+        }
+
+        .video-card {
+          width: 100%;
+        }
+
+        .footer-info {
+          display: none;
+        }
+
+        .pager {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      /* =================================
+           PHONE (up to 639px)
+           row 1: brand | actions     row 2: search | stats
+        ================================= */
+
+      @media (max-width: 639px) {
+        .top-bar {
+          grid-template-columns: minmax(0, 1fr) auto;
+          grid-template-areas:
+            "brand actions"
+            "search stats";
+        }
+
+        .stats {
+          justify-self: end;
+          gap: 6px;
+        }
+
+        .stat {
+          padding: 2px 8px;
+        }
+
+        .stat-value {
+          font-size: 14px;
+        }
+
+        .stat-label {
+          font-size: 9.5px;
+        }
+
+        .actions {
+          gap: 6px;
+        }
+
+        .btn {
+          padding: 0 12px;
+        }
+
+        .hide-sm {
+          display: none;
+        }
+
+        .pager {
+          gap: 4px;
+        }
+
+        .page-btn {
+          min-width: 32px;
+          height: 36px;
+          padding: 0 6px;
+        }
+
+        .overlay-panel {
+          padding: 16px;
+        }
+
+        
+      }
+
+      @media (max-width: 479px) {
+        .watch-long {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+<script type="application/json" id="vite_lite_embedded" th:inline="none">{"videos":[{"id":1,"title":"Farts","url":"https://www.youtube.com/embed/H6EceDF5ltc?si=nOwjZBiYBeJVAB2A","type":"embed"},{"id":2,"title":"Slams","url":"https://www.youtube.com/embed/SJmBEVVhdEA?si=gi0xdw2HJ6vi23nJ","type":"embed"},{"id":3,"title":"Dhoro Shekih Mujib, Pitau Jia","url":"https://www.youtube.com/embed/U2uB0NYqGas?si=6D5hgMDaiVb3BlXN","type":"embed"}],"ads":[{"id":1,"name":"Ads","html":"\u003cscript>\n  atOptions = {\n    'key' : '0e5334affec07316e853172b55388b22',\n    'format' : 'iframe',\n    'height' : 50,\n    'width' : 320,\n    'params' : {}\n  };\n\u003c/script>\n\u003cscript data-cfasync=\"false\" src=\"https://bicea.org/22/0e5334affec07316e853172b55388b22\">\u003c/script>","enabled":true}],"site":{"title":"ViteLite - the Video Site Link Exporter","database_url":"http://160.250.222.211:7653/api/sites/hdsmzSrr-TAM2-wL7_wMUQ","page_file":"vite_lite_user.html"}}</script>
+
+    <!-- ANIMATED BACKGROUND -->
+    <div class="bg" aria-hidden="true"><div class="bg-grid"></div></div>
+
+    <!-- =================================
+     TOP BAR (96px, always visible)
 ================================= -->
-<header class="top-bar">
-  <!-- Animated title: letters are outlined, then liquid rises and fills them. Not clickable.
-     The words come from the Site tab of the admin panel (site.json). -->
-  <div
-          class="brand"
-          role="img"
-          aria-label="ViteLite - the Video Site Link Exporter"
-  >
-    <svg
-            class="brand-title"
-            viewBox="0 0 236 58"
-            aria-hidden="true"
-            focusable="false"
-    >
-      <defs>
-        <linearGradient
-                id="liquid_fill"
-                gradientUnits="userSpaceOnUse"
-                x1="0"
-                y1="0"
-                x2="236"
-                y2="0"
+    <header class="top-bar">
+      <!-- Animated title: letters are outlined, then liquid rises and fills them. Not clickable.
+         The words come from the Site tab of the admin panel (site.json). -->
+      <div
+        class="brand"
+        role="img"
+        aria-label="ViteLite - the Video Site Link Exporter"
+      >
+        <svg
+          class="brand-title"
+          viewBox="0 0 236 58"
+          aria-hidden="true"
+          focusable="false"
         >
-          <stop
-                  offset="0"
-                  stop-color="#7c6cff"
-                  style="stop-color: var(--accent)"
-          ></stop>
-          <stop
-                  offset="1"
-                  stop-color="#22d3ee"
-                  style="stop-color: var(--accent-2)"
-          ></stop>
-        </linearGradient>
-        <clipPath id="letters">
+          <defs>
+            <linearGradient
+              id="liquid_fill"
+              gradientUnits="userSpaceOnUse"
+              x1="0"
+              y1="0"
+              x2="236"
+              y2="0"
+            >
+              <stop
+                offset="0"
+                stop-color="#7c6cff"
+                style="stop-color: var(--accent)"
+              ></stop>
+              <stop
+                offset="1"
+                stop-color="#22d3ee"
+                style="stop-color: var(--accent-2)"
+              ></stop>
+            </linearGradient>
+            <clipPath id="letters">
+              <text
+                data-part="main"
+                x="0"
+                y="34"
+                font-size="38"
+                font-weight="800"
+                style="font-family: var(--font-main)"
+              >
+                ViteLite
+              </text>
+              <text
+                data-part="sub"
+                x="2"
+                y="54"
+                font-size="14"
+                font-weight="600"
+                letter-spacing="2.6"
+                style="font-family: var(--font-main)"
+              >
+                the Video Site Link Exporter
+              </text>
+            </clipPath>
+          </defs>
+
+          <!-- 1. outline is written -->
           <text
-                  data-part="main"
-                  x="0"
-                  y="34"
-                  font-size="38"
-                  font-weight="800"
-                  style="font-family: var(--font-main)"
+            class="outline"
+            data-part="main"
+            x="0"
+            y="34"
+            font-size="38"
+            font-weight="800"
+            style="font-family: var(--font-main)"
+            stroke-dasharray="260"
+            stroke-dashoffset="0"
           >
             ViteLite
+            <animate
+              attributeName="stroke-dashoffset"
+              values="260; 0; 0; -260; -260"
+              keyTimes="0; .2; .72; .93; 1"
+              calcMode="spline"
+              keySplines="0 0 1 1; 0 0 1 1; .4 0 .6 1; 0 0 1 1"
+              dur="11s"
+              repeatCount="indefinite"
+            ></animate>
           </text>
           <text
-                  data-part="sub"
-                  x="2"
-                  y="54"
-                  font-size="14"
-                  font-weight="600"
-                  letter-spacing="2.6"
-                  style="font-family: var(--font-main)"
+            class="outline"
+            data-part="sub"
+            x="2"
+            y="54"
+            font-size="14"
+            font-weight="600"
+            letter-spacing="2.6"
+            style="font-family: var(--font-main)"
+            stroke-dasharray="90"
+            stroke-dashoffset="0"
           >
             the Video Site Link Exporter
+            <animate
+              attributeName="stroke-dashoffset"
+              values="90; 0; 0; -90; -90"
+              keyTimes="0; .2; .72; .93; 1"
+              calcMode="spline"
+              keySplines="0 0 1 1; 0 0 1 1; .4 0 .6 1; 0 0 1 1"
+              dur="11s"
+              repeatCount="indefinite"
+            ></animate>
           </text>
-        </clipPath>
-      </defs>
 
-      <!-- 1. outline is written -->
-      <text
-              class="outline"
-              data-part="main"
-              x="0"
-              y="34"
-              font-size="38"
-              font-weight="800"
-              style="font-family: var(--font-main)"
-              stroke-dasharray="260"
-              stroke-dashoffset="0"
-      >
-        ViteLite
-        <animate
-                attributeName="stroke-dashoffset"
-                values="260; 0; 0; -260; -260"
-                keyTimes="0; .2; .72; .93; 1"
+          <!-- 2. liquid rises through the letters, holds, drains, and the whole cycle repeats (11s loop) -->
+          <g clip-path="url(#letters)">
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="translate"
+                values="0 66; 0 66; 0 -8; 0 -8; 0 66; 0 66"
+                keyTimes="0; .09; .55; .72; .93; 1"
                 calcMode="spline"
-                keySplines="0 0 1 1; 0 0 1 1; .4 0 .6 1; 0 0 1 1"
+                keySplines="0 0 1 1; .2 .2 .6 .9; 0 0 1 1; .4 0 .6 1; 0 0 1 1"
                 dur="11s"
                 repeatCount="indefinite"
-        ></animate>
-      </text>
-      <text
-              class="outline"
-              data-part="sub"
-              x="2"
-              y="54"
-              font-size="14"
-              font-weight="600"
-              letter-spacing="2.6"
-              style="font-family: var(--font-main)"
-              stroke-dasharray="90"
-              stroke-dashoffset="0"
-      >
-        the Video Site Link Exporter
-        <animate
-                attributeName="stroke-dashoffset"
-                values="90; 0; 0; -90; -90"
-                keyTimes="0; .2; .72; .93; 1"
-                calcMode="spline"
-                keySplines="0 0 1 1; 0 0 1 1; .4 0 .6 1; 0 0 1 1"
-                dur="11s"
-                repeatCount="indefinite"
-        ></animate>
-      </text>
-
-      <!-- 2. liquid rises through the letters, holds, drains, and the whole cycle repeats (11s loop) -->
-      <g clip-path="url(#letters)">
-        <g>
-          <animateTransform
+              ></animateTransform>
+              <path
+                class="wave_path"
+                data-y="2"
+                data-amp="8"
+                fill="url(#liquid_fill)"
+                fill-opacity=".55"
+                d="M-160 2 Q-140 -6 -120 2 T-80 2 T-40 2 T0 2 T40 2 T80 2 T120 2 T160 2 T200 2 T240 2 T280 2 T320 2 V90 H-160 Z"
+              >
+                <animateTransform
+                  class="wave_loop"
                   attributeName="transform"
                   type="translate"
-                  values="0 66; 0 66; 0 -8; 0 -8; 0 66; 0 66"
-                  keyTimes="0; .09; .55; .72; .93; 1"
-                  calcMode="spline"
-                  keySplines="0 0 1 1; .2 .2 .6 .9; 0 0 1 1; .4 0 .6 1; 0 0 1 1"
-                  dur="11s"
+                  from="0 0"
+                  to="80 0"
+                  dur="2.4s"
                   repeatCount="indefinite"
-          ></animateTransform>
-          <path
-                  class="wave_path"
-                  data-y="2"
-                  data-amp="8"
-                  fill="url(#liquid_fill)"
-                  fill-opacity=".55"
-                  d="M-160 2 Q-140 -6 -120 2 T-80 2 T-40 2 T0 2 T40 2 T80 2 T120 2 T160 2 T200 2 T240 2 T280 2 T320 2 V90 H-160 Z"
-          >
-            <animateTransform
-                    class="wave_loop"
-                    attributeName="transform"
-                    type="translate"
-                    from="0 0"
-                    to="80 0"
-                    dur="2.4s"
-                    repeatCount="indefinite"
-            ></animateTransform>
-          </path>
-          <path
-                  class="wave_path"
-                  data-y="0"
-                  data-amp="7"
-                  fill="url(#liquid_fill)"
-                  d="M-160 0 Q-140 -7 -120 0 T-80 0 T-40 0 T0 0 T40 0 T80 0 T120 0 T160 0 T200 0 T240 0 T280 0 T320 0 V90 H-160 Z"
-          >
-            <animateTransform
-                    class="wave_loop"
-                    attributeName="transform"
-                    type="translate"
-                    from="0 0"
-                    to="-80 0"
-                    dur="1.8s"
-                    repeatCount="indefinite"
-            ></animateTransform>
-          </path>
-        </g>
-      </g>
-    </svg>
-  </div>
+                ></animateTransform>
+              </path>
+              <path
+                class="wave_path"
+                data-y="0"
+                data-amp="7"
+                fill="url(#liquid_fill)"
+                d="M-160 0 Q-140 -7 -120 0 T-80 0 T-40 0 T0 0 T40 0 T80 0 T120 0 T160 0 T200 0 T240 0 T280 0 T320 0 V90 H-160 Z"
+              >
+                <animateTransform
+                  class="wave_loop"
+                  attributeName="transform"
+                  type="translate"
+                  from="0 0"
+                  to="-80 0"
+                  dur="1.8s"
+                  repeatCount="indefinite"
+                ></animateTransform>
+              </path>
+            </g>
+          </g>
+        </svg>
+      </div>
 
-  <div class="search-wrap">
-    <svg
-            class="search-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            aria-hidden="true"
-    >
-      <circle cx="11" cy="11" r="7"></circle>
-      <path d="M20 20l-3.5-3.5"></path>
-    </svg>
-    <input
-            id="search"
-            class="search"
-            type="search"
-            placeholder="Search videos"
-            autocomplete="off"
-            aria-label="Search videos"
-    />
-  </div>
+      <div class="search-wrap">
+        <svg
+          class="search-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input
+          id="search"
+          class="search"
+          type="search"
+          placeholder="Search videos"
+          autocomplete="off"
+          aria-label="Search videos"
+        />
+      </div>
 
-  <!-- Live numbers: see ViteLite_CONFIG.stats. Shows -- until a database is connected. -->
-  <div class="stats" aria-live="polite">
-    <div class="stat" title="Active now">
+      <!-- Live numbers: see ViteLite_CONFIG.stats. Shows -- until a database is connected. -->
+      <div class="stats" aria-live="polite">
+        <div class="stat" title="Active now">
           <span class="stat-value"
-          ><span class="live-dot"></span
-          ><span id="stat_active">--</span></span
+            ><span class="live-dot"></span
+            ><span id="stat_active">--</span></span
           >
-      <span class="stat-label">Active now</span>
-    </div>
-    <div class="stat" title="Visitors this month">
-      <span class="stat-value" id="stat_monthly">--</span>
-      <span class="stat-label">This month</span>
-    </div>
-  </div>
+          <span class="stat-label">Active now</span>
+        </div>
+        <div class="stat" title="Visitors this month">
+          <span class="stat-value" id="stat_monthly">--</span>
+          <span class="stat-label">This month</span>
+        </div>
+      </div>
 
-  <nav class="actions">
-    <a class="btn" href="#themes">Themes</a>
+      <nav class="actions">
+        <a class="btn" href="#themes">Themes</a>
+        
+      </nav>
+    </header>
 
-  </nav>
-</header>
-
-<!-- =================================
- VIDEO GALLERY (20 cards per page)
+    <!-- =================================
+     VIDEO GALLERY (20 cards per page)
 ================================= -->
-<main id="gallery" class="video-gallery"></main>
+    <main id="gallery" class="video-gallery"></main>
 
-<!-- =================================
- FOOTER (always visible) + PAGES
+    <!-- =================================
+     FOOTER (always visible) + PAGES
 ================================= -->
-<footer class="site-footer">
-  <span id="footer_info" class="footer-info"></span>
-  <nav id="pager" class="pager" aria-label="Pages"></nav>
-</footer>
+    <footer class="site-footer">
+      <span id="footer_info" class="footer-info"></span>
+      <nav id="pager" class="pager" aria-label="Pages"></nav>
+    </footer>
 
-<!-- =================================
- THEME SELECTION PAGE
+    <!-- =================================
+     THEME SELECTION PAGE
 ================================= -->
-<section id="themes" class="overlay" aria-label="Choose theme">
-  <div class="overlay-panel">
-    <div class="overlay-head">
-      <h2>Choose your theme</h2>
-      <a class="btn" href="#">Close</a>
-    </div>
-    <p class="overlay-hint">Your choice is saved on this device.</p>
+    <section id="themes" class="overlay" aria-label="Choose theme">
+      <div class="overlay-panel">
+        <div class="overlay-head">
+          <h2>Choose your theme</h2>
+          <a class="btn" href="#">Close</a>
+        </div>
+        <p class="overlay-hint">Your choice is saved on this device.</p>
 
-    <div class="theme-grid">
-      <button class="theme-option" data-theme="dark">
-        <div class="theme-preview"></div>
-        <span class="theme-name">Dark (default)</span>
-      </button>
-      <button class="theme-option" data-theme="light">
-        <div class="theme-preview"></div>
-        <span class="theme-name">Light</span>
-      </button>
-      <button class="theme-option" data-theme="midnight">
-        <div class="theme-preview"></div>
-        <span class="theme-name">Midnight Blue</span>
-      </button>
-      <button class="theme-option" data-theme="emerald">
-        <div class="theme-preview"></div>
-        <span class="theme-name">Emerald</span>
-      </button>
-      <button class="theme-option" data-theme="sunset">
-        <div class="theme-preview"></div>
-        <span class="theme-name">Sunset</span>
-      </button>
-      <button class="theme-option" data-theme="purple">
-        <div class="theme-preview"></div>
-        <span class="theme-name">Royal Purple</span>
-      </button>
-    </div>
-  </div>
-</section>
+        <div class="theme-grid">
+          <button class="theme-option" data-theme="dark">
+            <div class="theme-preview"></div>
+            <span class="theme-name">Dark (default)</span>
+          </button>
+          <button class="theme-option" data-theme="light">
+            <div class="theme-preview"></div>
+            <span class="theme-name">Light</span>
+          </button>
+          <button class="theme-option" data-theme="midnight">
+            <div class="theme-preview"></div>
+            <span class="theme-name">Midnight Blue</span>
+          </button>
+          <button class="theme-option" data-theme="emerald">
+            <div class="theme-preview"></div>
+            <span class="theme-name">Emerald</span>
+          </button>
+          <button class="theme-option" data-theme="sunset">
+            <div class="theme-preview"></div>
+            <span class="theme-name">Sunset</span>
+          </button>
+          <button class="theme-option" data-theme="purple">
+            <div class="theme-preview"></div>
+            <span class="theme-name">Royal Purple</span>
+          </button>
+        </div>
+      </div>
+    </section>
 
+    
 
+    <script>
+      /* =================================
+       CONFIG - everything you may want to change
+    ================================= */
+      var ViteLite_CONFIG = {
+        
+        // Folder with the published files: video.json, ads.json and sites.json.
+        //   vite_lite_admin reads them from  '/video_stream/'  (site root; Spring Boot: static/video_stream/)
+        //   vite_lite_user  reads them from its own folder  './'  (set automatically when the page is created)
+        data_folder: './',
+        data_fallbacks: ["/video_stream/"], // tried next when the first folder has no files
+        per_page: 20,
 
-<script>
-  /* =================================
-   CONFIG - everything you may want to change
-================================= */
-  var ViteLite_CONFIG = {
+        // Visitor numbers come from a small web address in front of your MariaDB (see VISITOR NUMBERS below).
+        // It is normally set in the admin panel (Site title tab) and travels in sites.json.
+        stats: {
+          database_url: "",
+          refresh_ms: 30000,
+        },
+      };
 
-    // Folder with the published files: video.json, ads.json and sites.json.
-    //   vite_lite_admin reads them from  '/video_stream/'  (site root; Spring Boot: static/video_stream/)
-    //   vite_lite_user  reads them from its own folder  './'  (set automatically when the page is created)
-    data_folder: './',
-    data_fallbacks: ["/video_stream/"], // tried next when the first folder has no files
-    per_page: 20,
-
-    // Visitor numbers come from a small web address in front of your MariaDB (see VISITOR NUMBERS below).
-    // It is normally set in the admin panel (Site title tab) and travels in sites.json.
-    stats: {
-      database_url: "",
-      refresh_ms: 30000,
-    },
-  };
-
-  var SAMPLE_VIDEOS = [1, 2, 3, 4].map(function (n) {
-    return {
-      id: "s" + n,
-      title: "Sample video " + n,
-      type: "direct",
-      url: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-    };
-  });
-
-  /* =================================
-   DATA FILES (made by vite_lite_admin, read from the video_stream folder)
-   video.json -> { "videos": [ { "id": 1, "title": "...", "url": "...", "type": "direct" or "embed" } ] }
-   ads.json   -> { "ads": [ { "id": 1, "name": "...", "html": "ad code or https:// link", "enabled": true } ] }
-   sites.json -> { "title": "ViteLite - the Video Site Link Exporter", "database_url": "https://...", "page_file": "vite_lite_user.html" }
-   No video published -> 4 samples are shown. One or more -> samples disappear.
-================================= */
-  var DEFAULT_TITLE = "ViteLite - the Video Site Link Exporter";
-  var FILES = { videos: "video.json", ads: "ads.json", site: "sites.json" };
-
-  var all_videos = [];
-  var using_samples = true;
-  var ads = []; // enabled ads, shown under the cards
-  var server_data = {
-    videos: [],
-    ads: [],
-    site: {
-      title: DEFAULT_TITLE,
-      database_url: "",
-      page_file: "vite_lite_user.html",
-    },
-  };
-  var extension = null; // plug-in point, used only by the admin page
-
-  function $(id) {
-    return document.getElementById(id);
-  }
-
-  function load_json(url) {
-    return fetch(url, { cache: "no-store" })
-      .then(function (r) {
-        return r.ok ? r.json() : null;
-      })
-      .catch(function () {
-        return null;
+      var SAMPLE_VIDEOS = [1, 2, 3, 4].map(function (n) {
+        return {
+          id: "s" + n,
+          title: "Sample video " + n,
+          type: "direct",
+          url: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+        };
       });
-  }
 
-  // Looks in the data folder first, then in the fallback folders
-  // (for example when the page is served from a different path than the folder)
-  function load_file(name) {
-    var folders = [ViteLite_CONFIG.data_folder].concat(
-      ViteLite_CONFIG.data_fallbacks || [],
-    );
-    folders = folders.filter(function (f, i) {
-      return folders.indexOf(f) === i;
-    });
-    return folders.reduce(function (chain, f) {
-      return chain.then(function (found) {
-        return found || load_json(f + name);
-      });
-    }, Promise.resolve(null));
-  }
+      /* =================================
+       DATA FILES (made by vite_lite_admin, read from the video_stream folder)
+       video.json -> { "videos": [ { "id": 1, "title": "...", "url": "...", "type": "direct" or "embed" } ] }
+       ads.json   -> { "ads": [ { "id": 1, "name": "...", "html": "ad code or https:// link", "enabled": true } ] }
+       sites.json -> { "title": "ViteLite - the Video Site Link Exporter", "database_url": "https://...", "page_file": "vite_lite_user.html" }
+       No video published -> 4 samples are shown. One or more -> samples disappear.
+    ================================= */
+      var DEFAULT_TITLE = "ViteLite - the Video Site Link Exporter";
+      var FILES = { videos: "video.json", ads: "ads.json", site: "sites.json" };
 
-  // The visitor page made by vite_lite_admin carries a copy of the data. It is used for any file that
-  // cannot be read, for example when the page is opened straight from disk.
-  function read_embedded() {
-    var el = document.getElementById("vite_lite_embedded");
-    if (!el) return null;
-    try {
-      return JSON.parse(el.textContent);
-    } catch (e) {
-      return null;
-    }
-  }
+      var all_videos = [];
+      var using_samples = true;
+      var ads = []; // enabled ads, shown under the cards
+      var server_data = {
+        videos: [],
+        ads: [],
+        site: {
+          title: DEFAULT_TITLE,
+          database_url: "",
+          page_file: "vite_lite_user.html",
+        },
+      };
+      var extension = null; // plug-in point, used only by the admin page
 
-  function clean_title(t) {
-    t = String(t || "")
-      .replace(/[<>"'\\&]/g, "")
-      .replace(/\s+/g, " ")
-      .trim()
-      .slice(0, 46);
-    return t || DEFAULT_TITLE;
-  }
+      function $(id) {
+        return document.getElementById(id);
+      }
 
-  function clean_url(u) {
-    u = String(u || "")
-      .trim()
-      .replace(/\/+$/, "");
-    return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : "";
-  }
+      function load_json(url) {
+        return fetch(url, { cache: "no-store" })
+          .then(function (r) {
+            return r.ok ? r.json() : null;
+          })
+          .catch(function () {
+            return null;
+          });
+      }
 
-  function clean_page_file(f) {
-    f = String(f || "")
-      .trim()
-      .toLowerCase()
-      .replace(/\.html?$/, "")
-      .replace(/[^a-z0-9_-]+/g, "_")
-      .replace(/^_+|_+$/g, "");
-    return (f || "vite_lite_user") + ".html";
-  }
+      // Looks in the data folder first, then in the fallback folders
+      // (for example when the page is served from a different path than the folder)
+      function load_file(name) {
+        var folders = [ViteLite_CONFIG.data_folder].concat(
+          ViteLite_CONFIG.data_fallbacks || [],
+        );
+        folders = folders.filter(function (f, i) {
+          return folders.indexOf(f) === i;
+        });
+        return folders.reduce(function (chain, f) {
+          return chain.then(function (found) {
+            return found || load_json(f + name);
+          });
+        }, Promise.resolve(null));
+      }
 
-  function normalize(d) {
-    return {
-      videos: d.videos.map(function (v) {
-        var url = String(v.url || "").trim();
-        var type =
-          v.type === "direct" || v.type === "embed"
-            ? v.type
-            : is_direct_video(url)
-              ? "direct"
-              : "embed";
-        if (
-          type === "direct" &&
-          is_video_site(url) &&
-          !is_direct_video(url)
-        ) {
-          var fixed = embed_from(url);
-          if (fixed.url) {
-            url = fixed.url;
-            type = "embed";
+      // The visitor page made by vite_lite_admin carries a copy of the data. It is used for any file that
+      // cannot be read, for example when the page is opened straight from disk.
+      function read_embedded() {
+        var el = document.getElementById("vite_lite_embedded");
+        if (!el) return null;
+        try {
+          return JSON.parse(el.textContent);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function clean_title(t) {
+        t = String(t || "")
+          .replace(/[<>"'\\&]/g, "")
+          .replace(/\s+/g, " ")
+          .trim()
+          .slice(0, 46);
+        return t || DEFAULT_TITLE;
+      }
+
+      function clean_url(u) {
+        u = String(u || "")
+          .trim()
+          .replace(/\/+$/, "");
+        return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : "";
+      }
+
+      function clean_page_file(f) {
+        f = String(f || "")
+          .trim()
+          .toLowerCase()
+          .replace(/\.html?$/, "")
+          .replace(/[^a-z0-9_-]+/g, "_")
+          .replace(/^_+|_+$/g, "");
+        return (f || "vite_lite_user") + ".html";
+      }
+
+      function normalize(d) {
+        return {
+          videos: d.videos.map(function (v) {
+            var url = String(v.url || "").trim();
+            var type =
+              v.type === "direct" || v.type === "embed"
+                ? v.type
+                : is_direct_video(url)
+                  ? "direct"
+                  : "embed";
+            if (
+              type === "direct" &&
+              is_video_site(url) &&
+              !is_direct_video(url)
+            ) {
+              var fixed = embed_from(url);
+              if (fixed.url) {
+                url = fixed.url;
+                type = "embed";
+              }
+            }
+            if (type === "embed") {
+              var tidy = embed_from(url);
+              if (tidy.url) url = tidy.url; // youtu.be and watch links are saved as proper embed links
+            }
+            return {
+              id: v.id,
+              title: String(v.title || "").trim(),
+              url: url,
+              type: type,
+            };
+          }),
+          ads: d.ads.map(function (a) {
+            return {
+              id: a.id,
+              name: String(a.name || "").trim(),
+              html: String(a.html || "").trim(),
+              enabled: a.enabled !== false,
+            };
+          }),
+          site: {
+            title: clean_title(d.site && d.site.title),
+            database_url: clean_url(d.site && d.site.database_url),
+            page_file: clean_page_file(d.site && d.site.page_file),
+          },
+        };
+      }
+
+      function load_data() {
+        return Promise.all([
+          load_file(FILES.videos),
+          load_file(FILES.ads),
+          load_file(FILES.site),
+        ]).then(function (res) {
+          var emb = read_embedded();
+          if (emb) {
+            var used = false;
+            if (!res[0] && emb.videos) {
+              res[0] = { videos: emb.videos };
+              used = true;
+            }
+            if (!res[1] && emb.ads) {
+              res[1] = { ads: emb.ads };
+              used = true;
+            }
+            if (!res[2] && emb.site) {
+              res[2] = emb.site;
+              used = true;
+            }
+            if (used)
+              console.info(
+                "ViteLite: some files could not be read, so the copy saved inside this page is used.",
+              );
+          }
+          var v =
+            (res[0] && (Array.isArray(res[0]) ? res[0] : res[0].videos)) || [];
+          var a =
+            (res[1] && (Array.isArray(res[1]) ? res[1] : res[1].ads)) || [];
+          var site = res[2] || {};
+          v = v.filter(function (x) {
+            return x && typeof x.url === "string" && x.url.trim();
+          });
+          a = a.filter(function (x) {
+            return x && x.html;
+          });
+          v.forEach(function (x, i) {
+            if (x.id === undefined || x.id === null) x.id = i + 1;
+          });
+          a.forEach(function (x, i) {
+            if (x.id === undefined || x.id === null) x.id = i + 1;
+          });
+          server_data = normalize({
+            videos: v,
+            ads: a,
+            site: {
+              title: site.title,
+              database_url: site.database_url,
+              page_file: site.page_file,
+            },
+          });
+          if (extension) extension.init();
+        });
+      }
+
+      // Visitors always get the published files. The admin page may show its own unpublished draft instead.
+      function apply_data() {
+        var d = (extension && extension.draft()) || server_data;
+        using_samples = d.videos.length === 0;
+        all_videos = using_samples ? SAMPLE_VIDEOS : d.videos;
+        ads = d.ads.filter(function (x) {
+          return x.enabled && x.html;
+        });
+        apply_title(d.site.title);
+      }
+
+      /* =================================
+       SITE TITLE (animated title in the top bar)
+       "Main - subtitle": the part before " - " is the big word, the rest is the small line
+    ================================= */
+      function split_title(t) {
+        var i = t.indexOf(" - ");
+        return i > -1
+          ? { main: t.slice(0, i).trim(), sub: t.slice(i + 3).trim() }
+          : { main: t, sub: "" };
+      }
+
+      function slug(t) {
+        return (
+          t
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "_")
+            .replace(/^_+|_+$/g, "") || "vite_lite"
+        );
+      }
+
+      function set_text_node(el, text) {
+        for (var i = 0; i < el.childNodes.length; i++) {
+          if (el.childNodes[i].nodeType === 3) {
+            el.childNodes[i].nodeValue = text;
+            return;
           }
         }
-        if (type === "embed") {
-          var tidy = embed_from(url);
-          if (tidy.url) url = tidy.url; // youtu.be and watch links are saved as proper embed links
-        }
-        return {
-          id: v.id,
-          title: String(v.title || "").trim(),
-          url: url,
-          type: type,
-        };
-      }),
-      ads: d.ads.map(function (a) {
-        return {
-          id: a.id,
-          name: String(a.name || "").trim(),
-          html: String(a.html || "").trim(),
-          enabled: a.enabled !== false,
-        };
-      }),
-      site: {
-        title: clean_title(d.site && d.site.title),
-        database_url: clean_url(d.site && d.site.database_url),
-        page_file: clean_page_file(d.site && d.site.page_file),
-      },
-    };
-  }
+        el.insertBefore(document.createTextNode(text), el.firstChild);
+      }
 
-  function load_data() {
-    return Promise.all([
-      load_file(FILES.videos),
-      load_file(FILES.ads),
-      load_file(FILES.site),
-    ]).then(function (res) {
-      var emb = read_embedded();
-      if (emb) {
-        var used = false;
-        if (!res[0] && emb.videos) {
-          res[0] = { videos: emb.videos };
-          used = true;
-        }
-        if (!res[1] && emb.ads) {
-          res[1] = { ads: emb.ads };
-          used = true;
-        }
-        if (!res[2] && emb.site) {
-          res[2] = emb.site;
-          used = true;
-        }
-        if (used)
-          console.info(
-            "ViteLite: some files could not be read, so the copy saved inside this page is used.",
+      function wave_d(y, amp, w) {
+        var d = "M-160 " + y + " Q-140 " + (y - amp) + " -120 " + y;
+        for (var x = -80; x <= w + 240; x += 40) d += " T" + x + " " + y;
+        return d + " V90 H-160 Z";
+      }
+
+      // Make the drawing exactly as wide as the words, so nothing is cut off or overlaps the search box
+      function fit_title() {
+        var svg = document.querySelector(".brand-title");
+        var m = svg.querySelector('.outline[data-part="main"]').getBBox().width;
+        var s = svg.querySelector('.outline[data-part="sub"]').getBBox().width;
+        var w = Math.max(120, Math.ceil(Math.max(m, s + 2)) + 4);
+        svg.setAttribute("viewBox", "0 0 " + w + " 58");
+        $("liquid_fill").setAttribute("x2", w);
+        svg.querySelectorAll(".wave_path").forEach(function (p) {
+          p.setAttribute(
+            "d",
+            wave_d(
+              Number(p.getAttribute("data-y")),
+              Number(p.getAttribute("data-amp")),
+              w,
+            ),
           );
+        });
       }
-      var v =
-        (res[0] && (Array.isArray(res[0]) ? res[0] : res[0].videos)) || [];
-      var a =
-        (res[1] && (Array.isArray(res[1]) ? res[1] : res[1].ads)) || [];
-      var site = res[2] || {};
-      v = v.filter(function (x) {
-        return x && typeof x.url === "string" && x.url.trim();
-      });
-      a = a.filter(function (x) {
-        return x && x.html;
-      });
-      v.forEach(function (x, i) {
-        if (x.id === undefined || x.id === null) x.id = i + 1;
-      });
-      a.forEach(function (x, i) {
-        if (x.id === undefined || x.id === null) x.id = i + 1;
-      });
-      server_data = normalize({
-        videos: v,
-        ads: a,
-        site: {
-          title: site.title,
-          database_url: site.database_url,
-          page_file: site.page_file,
-        },
-      });
-      if (extension) extension.init();
-    });
-  }
 
-  // Visitors always get the published files. The admin page may show its own unpublished draft instead.
-  function apply_data() {
-    var d = (extension && extension.draft()) || server_data;
-    using_samples = d.videos.length === 0;
-    all_videos = using_samples ? SAMPLE_VIDEOS : d.videos;
-    ads = d.ads.filter(function (x) {
-      return x.enabled && x.html;
-    });
-    apply_title(d.site.title);
-  }
-
-  /* =================================
-   SITE TITLE (animated title in the top bar)
-   "Main - subtitle": the part before " - " is the big word, the rest is the small line
-================================= */
-  function split_title(t) {
-    var i = t.indexOf(" - ");
-    return i > -1
-      ? { main: t.slice(0, i).trim(), sub: t.slice(i + 3).trim() }
-      : { main: t, sub: "" };
-  }
-
-  function slug(t) {
-    return (
-      t
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "_")
-        .replace(/^_+|_+$/g, "") || "vite_lite"
-    );
-  }
-
-  function set_text_node(el, text) {
-    for (var i = 0; i < el.childNodes.length; i++) {
-      if (el.childNodes[i].nodeType === 3) {
-        el.childNodes[i].nodeValue = text;
-        return;
+      function apply_title(title) {
+        var p = split_title(title);
+        document.title = title;
+        document.querySelector(".brand").setAttribute("aria-label", title);
+        document
+          .querySelectorAll('.brand-title [data-part="main"]')
+          .forEach(function (e) {
+            set_text_node(e, p.main);
+          });
+        document
+          .querySelectorAll('.brand-title [data-part="sub"]')
+          .forEach(function (e) {
+            set_text_node(e, p.sub);
+          });
+        fit_title();
       }
-    }
-    el.insertBefore(document.createTextNode(text), el.firstChild);
-  }
 
-  function wave_d(y, amp, w) {
-    var d = "M-160 " + y + " Q-140 " + (y - amp) + " -120 " + y;
-    for (var x = -80; x <= w + 240; x += 40) d += " T" + x + " " + y;
-    return d + " V90 H-160 Z";
-  }
+      /* =================================
+       CURSOR PAGINATION
+       A page is "the items after this cursor (last id of the previous page)".
+       A future server API can replace fetch_page() with ?cursor=...&limit=...
+    ================================= */
+      var PER_PAGE = ViteLite_CONFIG.per_page;
+      var page = 1;
+      var query = "";
 
-  // Make the drawing exactly as wide as the words, so nothing is cut off or overlaps the search box
-  function fit_title() {
-    var svg = document.querySelector(".brand-title");
-    var m = svg.querySelector('.outline[data-part="main"]').getBBox().width;
-    var s = svg.querySelector('.outline[data-part="sub"]').getBBox().width;
-    var w = Math.max(120, Math.ceil(Math.max(m, s + 2)) + 4);
-    svg.setAttribute("viewBox", "0 0 " + w + " 58");
-    $("liquid_fill").setAttribute("x2", w);
-    svg.querySelectorAll(".wave_path").forEach(function (p) {
-      p.setAttribute(
-        "d",
-        wave_d(
-          Number(p.getAttribute("data-y")),
-          Number(p.getAttribute("data-amp")),
-          w,
-        ),
-      );
-    });
-  }
+      // Lower case, no accents, so "cafe" finds "Café"
+      function plain(t) {
+        return String(t || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
 
-  function apply_title(title) {
-    var p = split_title(title);
-    document.title = title;
-    document.querySelector(".brand").setAttribute("aria-label", title);
-    document
-      .querySelectorAll('.brand-title [data-part="main"]')
-      .forEach(function (e) {
-        set_text_node(e, p.main);
-      });
-    document
-      .querySelectorAll('.brand-title [data-part="sub"]')
-      .forEach(function (e) {
-        set_text_node(e, p.sub);
-      });
-    fit_title();
-  }
+      // A title matches when it contains ANY typed word, and each word may be only a piece of a word.
+      // "lesson", "for" or "all" each find "lesson for all", and so does "do for none" (through "for").
+      // Titles that match more of the typed words come first; ties keep their normal order.
+      function current_list() {
+        var typed = plain(query).trim();
+        var words = typed.split(/[\s,;|:._-]+/).filter(Boolean);
+        if (!words.length) return all_videos;
 
-  /* =================================
-   CURSOR PAGINATION
-   A page is "the items after this cursor (last id of the previous page)".
-   A future server API can replace fetch_page() with ?cursor=...&limit=...
-================================= */
-  var PER_PAGE = ViteLite_CONFIG.per_page;
-  var page = 1;
-  var query = "";
+        var scored = [];
+        all_videos.forEach(function (v, i) {
+          var title = plain(v.title);
+          var score = 0;
+          words.forEach(function (w) {
+            if (title.indexOf(w) > -1) score++;
+          });
+          if (score && words.length > 1 && title.indexOf(typed) > -1)
+            score += words.length; // the whole phrase is there
+          if (score) scored.push({ v: v, score: score, i: i });
+        });
+        scored.sort(function (x, y) {
+          return y.score - x.score || x.i - y.i;
+        });
+        return scored.map(function (x) {
+          return x.v;
+        });
+      }
 
-  // Lower case, no accents, so "cafe" finds "Café"
-  function plain(t) {
-    return String(t || "")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
-  }
+      function cursor_for_page(list, n) {
+        if (n <= 1) return null;
+        var last_index = (n - 1) * PER_PAGE - 1; // last item of the previous page
+        return list[last_index].id;
+      }
 
-  // A title matches when it contains ANY typed word, and each word may be only a piece of a word.
-  // "lesson", "for" or "all" each find "lesson for all", and so does "do for none" (through "for").
-  // Titles that match more of the typed words come first; ties keep their normal order.
-  function current_list() {
-    var typed = plain(query).trim();
-    var words = typed.split(/[\s,;|:._-]+/).filter(Boolean);
-    if (!words.length) return all_videos;
+      function fetch_page(list, cursor, limit) {
+        var start = 0;
+        if (cursor !== null) {
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].id === cursor) {
+              start = i + 1;
+              break;
+            }
+          }
+        }
+        var items = list.slice(start, start + limit);
+        var has_more = start + limit < list.length;
+        return {
+          items: items,
+          next_cursor: has_more ? items[items.length - 1].id : null,
+        };
+      }
 
-    var scored = [];
-    all_videos.forEach(function (v, i) {
-      var title = plain(v.title);
-      var score = 0;
-      words.forEach(function (w) {
-        if (title.indexOf(w) > -1) score++;
-      });
-      if (score && words.length > 1 && title.indexOf(typed) > -1)
-        score += words.length; // the whole phrase is there
-      if (score) scored.push({ v: v, score: score, i: i });
-    });
-    scored.sort(function (x, y) {
-      return y.score - x.score || x.i - y.i;
-    });
-    return scored.map(function (x) {
-      return x.v;
-    });
-  }
+      /* =================================
+       RENDER CARDS
+    ================================= */
+      var gallery = document.getElementById("gallery");
+      var pager = document.getElementById("pager");
+      var info = document.getElementById("footer_info");
 
-  function cursor_for_page(list, n) {
-    if (n <= 1) return null;
-    var last_index = (n - 1) * PER_PAGE - 1; // last item of the previous page
-    return list[last_index].id;
-  }
+      function is_direct_video(url) {
+        return /\.(mp4|webm|ogg|m4v)(\?|#|$)/i.test(url);
+      }
 
-  function fetch_page(list, cursor, limit) {
-    var start = 0;
-    if (cursor !== null) {
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].id === cursor) {
-          start = i + 1;
-          break;
+      function is_http(u) {
+        return /^https?:\/\/\S+$/i.test(u);
+      }
+
+      // ---- Embed rules: every video site has its own ----
+      // Accepts an embed link, the whole <iframe> code, or (for the big sites) a normal video page link.
+      function embed_from(input) {
+        var t = String(input || "").trim();
+        var m = t.match(/<iframe[^>]*?\ssrc\s*=\s*["']([^"']+)["']/i);
+        if (m) t = m[1];
+        t = t.replace(/&amp;/g, "&");
+        if (t.indexOf("//") === 0) t = "https:" + t;
+        if (!is_http(t))
+          return {
+            url: "",
+            note: "Paste the embed link, or the whole iframe code, from the video site (Share, then Embed).",
+          };
+
+        var u;
+        try {
+          u = new URL(t);
+        } catch (e) {
+          return { url: "", note: "That is not a valid link." };
+        }
+        u.protocol = "https:";
+        var host = u.hostname.replace(/^www\./, "").replace(/^m\./, "");
+        var parts = u.pathname.split("/").filter(Boolean);
+        var id = "";
+
+        if (host === "youtube.com" || host === "music.youtube.com") {
+          if (parts[0] === "embed") return { url: u.href, note: "" };
+          if (parts[0] === "watch") id = u.searchParams.get("v") || "";
+          else if (parts[0] === "shorts" || parts[0] === "live")
+            id = parts[1] || "";
+          if (id)
+            return {
+              url: "https://www.youtube.com/embed/" + encodeURIComponent(id),
+              note: "Converted to a YouTube embed link.",
+            };
+          return {
+            url: "",
+            note: "No video found in that YouTube link. Use Share, then Embed.",
+          };
+        }
+        if (host === "youtu.be" && parts[0]) {
+          return {
+            url:
+              "https://www.youtube.com/embed/" + encodeURIComponent(parts[0]),
+            note: "Converted to a YouTube embed link.",
+          };
+        }
+        if (host === "rutube.ru") {
+          if (parts[0] === "play" && parts[1] === "embed")
+            return { url: u.href, note: "" };
+          if (
+            (parts[0] === "video" || parts[0] === "shorts") &&
+            parts.length > 1
+          ) {
+            var p = u.searchParams.get("p");
+            return {
+              url:
+                "https://rutube.ru/play/embed/" +
+                encodeURIComponent(parts[parts.length - 1]) +
+                (p ? "?p=" + encodeURIComponent(p) : ""),
+              note: "Converted to a Rutube embed link.",
+            };
+          }
+        }
+        if (host === "vimeo.com" && /^\d+$/.test(parts[0] || "")) {
+          return {
+            url: "https://player.vimeo.com/video/" + parts[0],
+            note: "Converted to a Vimeo embed link.",
+          };
+        }
+        if (host === "dailymotion.com" && parts[0] === "video" && parts[1]) {
+          return {
+            url:
+              "https://www.dailymotion.com/embed/video/" +
+              encodeURIComponent(parts[1].split("_")[0]),
+            note: "Converted to a Dailymotion embed link.",
+          };
+        }
+        if (host === "dai.ly" && parts[0]) {
+          return {
+            url:
+              "https://www.dailymotion.com/embed/video/" +
+              encodeURIComponent(parts[0]),
+            note: "Converted to a Dailymotion embed link.",
+          };
+        }
+        if (host === "rumble.com" && parts[0] !== "embed") {
+          return {
+            url: "",
+            note: "Rumble needs its own embed link. On Rumble press Share, then Embed, and paste the link that starts with rumble.com/embed/.",
+          };
+        }
+        return { url: u.href, note: "" };
+      }
+
+      // A page of a video website is not a video file, so it cannot go in the "Direct link" list
+      function is_video_site(u) {
+        try {
+          return /(^|\.)(youtube\.com|youtu\.be|rutube\.ru|vimeo\.com|dailymotion\.com|dai\.ly|rumble\.com|twitch\.tv|facebook\.com)$/.test(
+            new URL(u).hostname,
+          );
+        } catch (e) {
+          return false;
         }
       }
-    }
-    var items = list.slice(start, start + limit);
-    var has_more = start + limit < list.length;
-    return {
-      items: items,
-      next_cursor: has_more ? items[items.length - 1].id : null,
-    };
-  }
 
-  /* =================================
-   RENDER CARDS
-================================= */
-  var gallery = document.getElementById("gallery");
-  var pager = document.getElementById("pager");
-  var info = document.getElementById("footer_info");
+      // A page of a video website can only be shown through its embed player, whatever type was saved
+      function kind_of(v) {
+        if (is_video_site(v.url) && !is_direct_video(v.url)) return "embed";
+        return v.type || (is_direct_video(v.url) ? "direct" : "embed");
+      }
 
-  function is_direct_video(url) {
-    return /\.(mp4|webm|ogg|m4v)(\?|#|$)/i.test(url);
-  }
+      function youtube_id(url) {
+        try {
+          var u = new URL(url);
+          var host = u.hostname.replace(/^www\./, "").replace(/^m\./, "");
+          var p = u.pathname.split("/").filter(Boolean);
+          var id = "";
+          if (host === "youtube.com" || host === "youtube-nocookie.com") {
+            if (p[0] === "embed" || p[0] === "shorts" || p[0] === "live")
+              id = p[1] || "";
+            else if (p[0] === "watch") id = u.searchParams.get("v") || "";
+          } else if (host === "youtu.be") id = p[0] || "";
+          return /^[\w-]{6,20}$/.test(id) ? id : "";
+        } catch (e) {
+          return "";
+        }
+      }
 
-  function is_http(u) {
-    return /^https?:\/\/\S+$/i.test(u);
-  }
+      // The page where the video can be watched on its own site. Unknown sites open the embed link itself.
+      function watch_url(v) {
+        if (kind_of(v) === "direct") return v.url;
+        try {
+          var u = new URL(v.url);
+          var host = u.hostname.replace(/^www\./, "");
+          var p = u.pathname.split("/").filter(Boolean);
+          if (
+            (host === "youtube.com" || host === "youtube-nocookie.com") &&
+            p[0] === "embed" &&
+            p[1]
+          ) {
+            return (
+              "https://www.youtube.com/watch?v=" + encodeURIComponent(p[1])
+            );
+          }
+          if (
+            host === "rutube.ru" &&
+            p[0] === "play" &&
+            p[1] === "embed" &&
+            p[2]
+          ) {
+            var key = u.searchParams.get("p");
+            return (
+              "https://rutube.ru/video/" +
+              encodeURIComponent(p[2]) +
+              "/" +
+              (key ? "?p=" + encodeURIComponent(key) : "")
+            );
+          }
+          if (host === "player.vimeo.com" && p[0] === "video" && p[1])
+            return "https://vimeo.com/" + encodeURIComponent(p[1]);
+          if (
+            host === "dailymotion.com" &&
+            p[0] === "embed" &&
+            p[1] === "video" &&
+            p[2]
+          ) {
+            return (
+              "https://www.dailymotion.com/video/" + encodeURIComponent(p[2])
+            );
+          }
+        } catch (e) {}
+        return v.url;
+      }
 
-  // ---- Embed rules: every video site has its own ----
-  // Accepts an embed link, the whole <iframe> code, or (for the big sites) a normal video page link.
-  function embed_from(input) {
-    var t = String(input || "").trim();
-    var m = t.match(/<iframe[^>]*?\ssrc\s*=\s*["']([^"']+)["']/i);
-    if (m) t = m[1];
-    t = t.replace(/&amp;/g, "&");
-    if (t.indexOf("//") === 0) t = "https:" + t;
-    if (!is_http(t))
-      return {
-        url: "",
-        note: "Paste the embed link, or the whole iframe code, from the video site (Share, then Embed).",
-      };
+      // The video site's own player in a frame. The referrer policy matters: YouTube refuses to play
+      // when the page does not tell it which website is embedding the video.
+      function embed_frame(url, title, autoplay) {
+        var frame = document.createElement("iframe");
+        frame.className = "video-player";
+        var u = url;
+        if (autoplay) {
+          try {
+            var x = new URL(url);
+            x.searchParams.set("autoplay", "1");
+            x.searchParams.set("playsinline", "1");
+            u = x.href;
+          } catch (e) {}
+        }
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.allow =
+          "fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-write";
+        frame.setAttribute("allowfullscreen", "");
+        frame.title = title || "Video";
+        if (!autoplay) frame.loading = "lazy";
+        frame.src = u;
+        return frame;
+      }
 
-    var u;
-    try {
-      u = new URL(t);
-    } catch (e) {
-      return { url: "", note: "That is not a valid link." };
-    }
-    u.protocol = "https:";
-    var host = u.hostname.replace(/^www\./, "").replace(/^m\./, "");
-    var parts = u.pathname.split("/").filter(Boolean);
-    var id = "";
+      // YouTube: a thumbnail with a play button. The player loads only when it is clicked, so 20 videos on a
+      // page do not start 20 players at once. A page opened straight from disk has no address to show YouTube
+      // (it would answer "player configuration error"), so there the click opens the video on YouTube.
+      function youtube_poster(v, id, embed_url) {
+        var from_disk = location.protocol === "file:";
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "yt-poster";
+        btn.setAttribute("aria-label", "Play " + (v.title || "video"));
 
-    if (host === "youtube.com" || host === "music.youtube.com") {
-      if (parts[0] === "embed") return { url: u.href, note: "" };
-      if (parts[0] === "watch") id = u.searchParams.get("v") || "";
-      else if (parts[0] === "shorts" || parts[0] === "live")
-        id = parts[1] || "";
-      if (id)
-        return {
-          url: "https://www.youtube.com/embed/" + encodeURIComponent(id),
-          note: "Converted to a YouTube embed link.",
+        var img = document.createElement("img");
+        img.alt = "";
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+        img.src = "https://i.ytimg.com/vi/" + id + "/hq720.jpg";
+        img.onerror = function () {
+          img.onerror = function () {
+            img.style.visibility = "hidden";
+          }; // no thumbnail at all: plain black with the play button
+          img.src = "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg";
         };
-      return {
-        url: "",
-        note: "No video found in that YouTube link. Use Share, then Embed.",
-      };
-    }
-    if (host === "youtu.be" && parts[0]) {
-      return {
-        url:
-          "https://www.youtube.com/embed/" + encodeURIComponent(parts[0]),
-        note: "Converted to a YouTube embed link.",
-      };
-    }
-    if (host === "rutube.ru") {
-      if (parts[0] === "play" && parts[1] === "embed")
-        return { url: u.href, note: "" };
-      if (
-        (parts[0] === "video" || parts[0] === "shorts") &&
-        parts.length > 1
-      ) {
-        var p = u.searchParams.get("p");
-        return {
-          url:
-            "https://rutube.ru/play/embed/" +
-            encodeURIComponent(parts[parts.length - 1]) +
-            (p ? "?p=" + encodeURIComponent(p) : ""),
-          note: "Converted to a Rutube embed link.",
-        };
-      }
-    }
-    if (host === "vimeo.com" && /^\d+$/.test(parts[0] || "")) {
-      return {
-        url: "https://player.vimeo.com/video/" + parts[0],
-        note: "Converted to a Vimeo embed link.",
-      };
-    }
-    if (host === "dailymotion.com" && parts[0] === "video" && parts[1]) {
-      return {
-        url:
-          "https://www.dailymotion.com/embed/video/" +
-          encodeURIComponent(parts[1].split("_")[0]),
-        note: "Converted to a Dailymotion embed link.",
-      };
-    }
-    if (host === "dai.ly" && parts[0]) {
-      return {
-        url:
-          "https://www.dailymotion.com/embed/video/" +
-          encodeURIComponent(parts[0]),
-        note: "Converted to a Dailymotion embed link.",
-      };
-    }
-    if (host === "rumble.com" && parts[0] !== "embed") {
-      return {
-        url: "",
-        note: "Rumble needs its own embed link. On Rumble press Share, then Embed, and paste the link that starts with rumble.com/embed/.",
-      };
-    }
-    return { url: u.href, note: "" };
-  }
 
-  // A page of a video website is not a video file, so it cannot go in the "Direct link" list
-  function is_video_site(u) {
-    try {
-      return /(^|\.)(youtube\.com|youtu\.be|rutube\.ru|vimeo\.com|dailymotion\.com|dai\.ly|rumble\.com|twitch\.tv|facebook\.com)$/.test(
-        new URL(u).hostname,
-      );
-    } catch (e) {
-      return false;
-    }
-  }
+        var play = document.createElement("span");
+        play.className = "yt-play";
+        play.innerHTML =
+          '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>';
 
-  // A page of a video website can only be shown through its embed player, whatever type was saved
-  function kind_of(v) {
-    if (is_video_site(v.url) && !is_direct_video(v.url)) return "embed";
-    return v.type || (is_direct_video(v.url) ? "direct" : "embed");
-  }
+        btn.appendChild(img);
+        btn.appendChild(play);
+        if (from_disk) {
+          var note = document.createElement("span");
+          note.className = "yt-note";
+          note.textContent = "Opens on YouTube";
+          btn.appendChild(note);
+        }
 
-  function youtube_id(url) {
-    try {
-      var u = new URL(url);
-      var host = u.hostname.replace(/^www\./, "").replace(/^m\./, "");
-      var p = u.pathname.split("/").filter(Boolean);
-      var id = "";
-      if (host === "youtube.com" || host === "youtube-nocookie.com") {
-        if (p[0] === "embed" || p[0] === "shorts" || p[0] === "live")
-          id = p[1] || "";
-        else if (p[0] === "watch") id = u.searchParams.get("v") || "";
-      } else if (host === "youtu.be") id = p[0] || "";
-      return /^[\w-]{6,20}$/.test(id) ? id : "";
-    } catch (e) {
-      return "";
-    }
-  }
-
-  // The page where the video can be watched on its own site. Unknown sites open the embed link itself.
-  function watch_url(v) {
-    if (kind_of(v) === "direct") return v.url;
-    try {
-      var u = new URL(v.url);
-      var host = u.hostname.replace(/^www\./, "");
-      var p = u.pathname.split("/").filter(Boolean);
-      if (
-        (host === "youtube.com" || host === "youtube-nocookie.com") &&
-        p[0] === "embed" &&
-        p[1]
-      ) {
-        return (
-          "https://www.youtube.com/watch?v=" + encodeURIComponent(p[1])
-        );
-      }
-      if (
-        host === "rutube.ru" &&
-        p[0] === "play" &&
-        p[1] === "embed" &&
-        p[2]
-      ) {
-        var key = u.searchParams.get("p");
-        return (
-          "https://rutube.ru/video/" +
-          encodeURIComponent(p[2]) +
-          "/" +
-          (key ? "?p=" + encodeURIComponent(key) : "")
-        );
-      }
-      if (host === "player.vimeo.com" && p[0] === "video" && p[1])
-        return "https://vimeo.com/" + encodeURIComponent(p[1]);
-      if (
-        host === "dailymotion.com" &&
-        p[0] === "embed" &&
-        p[1] === "video" &&
-        p[2]
-      ) {
-        return (
-          "https://www.dailymotion.com/video/" + encodeURIComponent(p[2])
-        );
-      }
-    } catch (e) {}
-    return v.url;
-  }
-
-  // The video site's own player in a frame. The referrer policy matters: YouTube refuses to play
-  // when the page does not tell it which website is embedding the video.
-  function embed_frame(url, title, autoplay) {
-    var frame = document.createElement("iframe");
-    frame.className = "video-player";
-    var u = url;
-    if (autoplay) {
-      try {
-        var x = new URL(url);
-        x.searchParams.set("autoplay", "1");
-        x.searchParams.set("playsinline", "1");
-        u = x.href;
-      } catch (e) {}
-    }
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.allow =
-      "fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-write";
-    frame.setAttribute("allowfullscreen", "");
-    frame.title = title || "Video";
-    if (!autoplay) frame.loading = "lazy";
-    frame.src = u;
-    return frame;
-  }
-
-  // YouTube: a thumbnail with a play button. The player loads only when it is clicked, so 20 videos on a
-  // page do not start 20 players at once. A page opened straight from disk has no address to show YouTube
-  // (it would answer "player configuration error"), so there the click opens the video on YouTube.
-  function youtube_poster(v, id, embed_url) {
-    var from_disk = location.protocol === "file:";
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "yt-poster";
-    btn.setAttribute("aria-label", "Play " + (v.title || "video"));
-
-    var img = document.createElement("img");
-    img.alt = "";
-    img.loading = "lazy";
-    img.referrerPolicy = "no-referrer";
-    img.src = "https://i.ytimg.com/vi/" + id + "/hq720.jpg";
-    img.onerror = function () {
-      img.onerror = function () {
-        img.style.visibility = "hidden";
-      }; // no thumbnail at all: plain black with the play button
-      img.src = "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg";
-    };
-
-    var play = document.createElement("span");
-    play.className = "yt-play";
-    play.innerHTML =
-      '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>';
-
-    btn.appendChild(img);
-    btn.appendChild(play);
-    if (from_disk) {
-      var note = document.createElement("span");
-      note.className = "yt-note";
-      note.textContent = "Opens on YouTube";
-      btn.appendChild(note);
-    }
-
-    btn.addEventListener("click", function () {
-      if (from_disk) {
-        window.open(watch_url(v), "_blank", "noopener");
-        return;
-      }
-      if (btn.parentNode)
-        btn.parentNode.replaceChild(
-          embed_frame(embed_url, v.title, true),
-          btn,
-        );
-    });
-    return btn;
-  }
-
-  function player_node(v) {
-    var wrap = document.createElement("div");
-    wrap.className = "player-wrap";
-    var player;
-
-    if (kind_of(v) === "direct") {
-      player = document.createElement("video");
-      player.className = "video-player";
-      player.controls = true;
-      player.preload = "metadata";
-      player.setAttribute("aria-label", v.title || "Video");
-      var src = document.createElement("source");
-      src.src = v.url;
-      player.appendChild(src);
-    } else {
-      var emb = embed_from(v.url);
-      var url = emb.url || v.url;
-      var yt = youtube_id(url);
-      player = yt
-        ? youtube_poster(v, yt, url)
-        : embed_frame(url, v.title, false);
-    }
-
-    wrap.appendChild(player);
-    return wrap;
-  }
-
-  // 40px banner above the player: serial number, title, and the button that opens the video on its own site
-  function banner_node(v, serial) {
-    var bar = document.createElement("div");
-    bar.className = "card-banner";
-
-    var num = document.createElement("span");
-    num.className = "serial";
-    num.textContent = String(serial).padStart(2, "0");
-
-    var name = v.title || "Video " + serial;
-    var title = document.createElement("span");
-    title.className = "card-title";
-    title.textContent = name;
-    title.title = name;
-
-    var watch = document.createElement("a");
-    watch.className = "watch-btn";
-    watch.href = watch_url(v);
-    watch.target = "_blank";
-    watch.rel = "noopener";
-    watch.title = 'Open "' + name + '" in a new tab';
-    watch.innerHTML =
-      '<span>Watch<span class="watch-long"> on Platform</span></span>' +
-      '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>';
-
-    bar.appendChild(num);
-    bar.appendChild(title);
-    bar.appendChild(watch);
-    return bar;
-  }
-
-  // A long title gets a smaller font until it fits on one line; if even the smallest is too wide, two small lines
-  function fit_card_titles() {
-    var sizes = [15, 14, 13, 12, 11, 10];
-    document.querySelectorAll(".card-title").forEach(function (el) {
-      el.classList.remove("two");
-      for (var i = 0; i < sizes.length; i++) {
-        el.style.fontSize = sizes[i] + "px";
-        if (el.scrollWidth <= el.clientWidth) return;
-      }
-      el.classList.add("two");
-      var small = [11, 10.5, 10, 9.5, 9];
-      for (var j = 0; j < small.length; j++) {
-        el.style.fontSize = small[j] + "px";
-        if (el.scrollHeight <= el.clientHeight + 1) return;
-      }
-    });
-  }
-
-  var fit_timer;
-  window.addEventListener("resize", function () {
-    clearTimeout(fit_timer);
-    fit_timer = setTimeout(fit_card_titles, 150);
-  });
-
-  // Ads run in a sandboxed frame so ad code can never touch this page or the admin session.
-  function ad_node(ad) {
-    var bar = document.createElement("div");
-    bar.className = "ad-bar";
-    if (!ad) return bar;
-
-    var frame = document.createElement("iframe");
-    frame.className = "ad-frame";
-    frame.title = "Advertisement";
-    frame.loading = "lazy";
-    frame.setAttribute("scrolling", "no");
-    frame.setAttribute(
-      "sandbox",
-      "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin",
-    );
-
-    var code = String(ad.html).trim();
-    if (/^https?:\/\//i.test(code) && code.indexOf("<") === -1) {
-      frame.src = code;
-    } else {
-      frame.srcdoc =
-        '<!doctype html><html><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden">' +
-        code +
-        "</body></html>";
-    }
-    bar.appendChild(frame);
-    return bar;
-  }
-
-  function render() {
-    var list = current_list();
-    var pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
-    page = Math.min(page, pages);
-    var result = fetch_page(list, cursor_for_page(list, page), PER_PAGE);
-
-    gallery.textContent = "";
-    if (!result.items.length) {
-      var empty = document.createElement("p");
-      empty.className = "empty";
-      empty.textContent = "No videos match your search.";
-      gallery.appendChild(empty);
-    }
-    result.items.forEach(function (v, i) {
-      var card = document.createElement("article");
-      card.className = "video-card";
-      card.appendChild(banner_node(v, all_videos.indexOf(v) + 1));
-      card.appendChild(player_node(v));
-      card.appendChild(ad_node(ads.length ? ads[i % ads.length] : null));
-      gallery.appendChild(card);
-    });
-
-    info.textContent =
-      list.length +
-      (using_samples ? " sample videos" : " videos") +
-      " - page " +
-      page +
-      " of " +
-      pages;
-    render_pager(pages);
-    fit_card_titles();
-  }
-
-  function page_button(label, target, disabled, current, name) {
-    var b = document.createElement("button");
-    b.className = "page-btn";
-    b.textContent = label;
-    b.disabled = disabled;
-    if (name) b.setAttribute("aria-label", name);
-    if (current) b.setAttribute("aria-current", "page");
-    b.addEventListener("click", function () {
-      page = target;
-      render();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-    return b;
-  }
-
-  /* Prev, 1, pages around the current one, last, Next - gaps shown as "..." */
-  function render_pager(pages) {
-    pager.textContent = "";
-    pager.appendChild(
-      page_button("\u2039", page - 1, page === 1, false, "Previous page"),
-    );
-
-    var last = 0;
-    for (var n = 1; n <= pages; n++) {
-      if (n !== 1 && n !== pages && Math.abs(n - page) > 1) continue;
-      if (n - last > 1) {
-        var gap = document.createElement("span");
-        gap.className = "page-gap";
-        gap.textContent = "\u2026";
-        pager.appendChild(gap);
-      }
-      pager.appendChild(
-        page_button(String(n), n, false, n === page, "Page " + n),
-      );
-      last = n;
-    }
-
-    pager.appendChild(
-      page_button("\u203A", page + 1, page === pages, false, "Next page"),
-    );
-  }
-
-  var search_timer;
-  document.getElementById("search").addEventListener("input", function (e) {
-    clearTimeout(search_timer);
-    search_timer = setTimeout(function () {
-      query = e.target.value;
-      page = 1;
-      render();
-    }, 150);
-  });
-
-  /* =================================
-   THEME SELECTION (saved in this browser only)
-================================= */
-  var options = document.querySelectorAll(".theme-option");
-
-  function mark_theme() {
-    var current = document.documentElement.getAttribute("data-theme");
-    options.forEach(function (o) {
-      o.setAttribute(
-        "aria-pressed",
-        String(o.getAttribute("data-theme") === current),
-      );
-    });
-  }
-
-  options.forEach(function (o) {
-    o.addEventListener("click", function () {
-      var t = o.getAttribute("data-theme");
-      document.documentElement.setAttribute("data-theme", t);
-      try {
-        localStorage.setItem("vite_lite_theme", t);
-      } catch (e) {}
-      mark_theme();
-    });
-  });
-
-
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && location.hash === "#themes")
-      location.hash = "";
-  });
-
-  /* =================================
-   VISITOR NUMBERS ("Active now" and "This month")
-   A web page cannot talk to MariaDB directly, so it calls the small web address that sits in front of it:
-       POST <database_url>/visit      body: visitor=<random id of this browser>
-       -> { "active": 12, "monthly": 3480 }
-   The server stores the visitor and the time, then answers with both numbers
-   (active = seen in the last ~90 seconds, monthly = different visitors this month).
-   The address comes from sites.json (admin panel, Site title tab) or ViteLite_CONFIG.stats.database_url.
-   The request is a "simple" one, so the server only has to send Access-Control-Allow-Origin.
-================================= */
-  var stat_active = $("stat_active");
-  var stat_monthly = $("stat_monthly");
-  var stats_timer = null;
-  var stats_listening = false;
-
-  function visitor_id() {
-    var id = "";
-    try {
-      id = localStorage.getItem("vite_lite_visitor") || "";
-    } catch (e) {}
-    if (!id) {
-      id =
-        window.crypto && crypto.randomUUID
-          ? crypto.randomUUID().replace(/-/g, "")
-          : String(Date.now()) + Math.random().toString(36).slice(2, 10);
-      try {
-        localStorage.setItem("vite_lite_visitor", id);
-      } catch (e) {}
-    }
-    return id;
-  }
-
-  function stats_base() {
-    var d = (extension && extension.draft()) || server_data;
-    return (
-      clean_url(d.site.database_url) ||
-      clean_url(ViteLite_CONFIG.stats.database_url)
-    );
-  }
-
-  function show_numbers(s) {
-    if (s && isFinite(s.active) && isFinite(s.monthly)) {
-      stat_active.textContent = Number(s.active).toLocaleString();
-      stat_monthly.textContent = Number(s.monthly).toLocaleString();
-    }
-  }
-
-  // A visitor page sends  POST <address>/visit  (counts this visitor, answers with both numbers).
-  // The admin page only reads  GET <address>/stats  so the admin never adds to the numbers.
-  function refresh_stats() {
-    var base = stats_base();
-    if (!base || document.hidden) return;
-    var counting = !extension;
-    var request = counting
-      ? fetch(base + "/visit", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: "visitor=" + encodeURIComponent(visitor_id()),
-          cache: "no-store",
-          credentials: "omit",
-        })
-      : fetch(base + "/stats", { cache: "no-store", credentials: "omit" });
-
-    request
-      .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      })
-      .then(show_numbers)
-      .catch(function () {
-        /* keep the last numbers when the address cannot be reached */
-      });
-  }
-
-  // When a visitor closes the page, tell the server at once instead of waiting for the time-out
-  function leave_stats() {
-    var base = stats_base();
-    if (!base || extension || !navigator.sendBeacon) return;
-    try {
-      navigator.sendBeacon(
-        base + "/leave",
-        new Blob(["visitor=" + encodeURIComponent(visitor_id())], {
-          type: "application/x-www-form-urlencoded",
-        }),
-      );
-    } catch (e) {}
-  }
-
-  function start_stats() {
-    clearInterval(stats_timer);
-    stats_timer = null;
-    var tip = "";
-
-    if (stats_base()) {
-      refresh_stats();
-      stats_timer = setInterval(
-        refresh_stats,
-        ViteLite_CONFIG.stats.refresh_ms,
-      );
-      if (!stats_listening) {
-        stats_listening = true;
-        document.addEventListener("visibilitychange", function () {
-          if (!document.hidden) refresh_stats();
+        btn.addEventListener("click", function () {
+          if (from_disk) {
+            window.open(watch_url(v), "_blank", "noopener");
+            return;
+          }
+          if (btn.parentNode)
+            btn.parentNode.replaceChild(
+              embed_frame(embed_url, v.title, true),
+              btn,
+            );
         });
-        window.addEventListener("pagehide", leave_stats);
+        return btn;
       }
-    } else {
-      tip = "Visitor statistics are not connected yet";
-      stat_active.textContent = stat_monthly.textContent = "--";
-      console.warn(
-        "ViteLite: visitor numbers are off. Set the database URL in the admin panel (Site title tab).",
-      );
-    }
-    var dev =
-      !location.hostname ||
-      /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname);
-    document.querySelectorAll(".stat-label").forEach(function (l, i) {
-      l.textContent =
-        !stats_base() && dev
-          ? "Not set"
-          : i === 0
-            ? "Active now"
-            : "This month";
-    });
-    document.querySelectorAll(".stat").forEach(function (b) {
-      b.title = tip;
-    });
-  }
 
+      function player_node(v) {
+        var wrap = document.createElement("div");
+        wrap.className = "player-wrap";
+        var player;
 
-  /* =================================
-   START
-================================= */
-  if (
-    window.matchMedia &&
-    matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    var title_svg = document.querySelector(".brand-title");
-    title_svg.setCurrentTime(7); // the "full" moment of the loop
-    title_svg.pauseAnimations();
-  }
-  mark_theme();
-  if (extension) extension.start();
-  load_data().then(function () {
-    if (extension) extension.ready();
-    apply_data();
-    render();
-    start_stats();
-    if (extension) extension.after();
-    if (document.fonts && document.fonts.ready)
-      document.fonts.ready.then(function () {
-        fit_title();
-        fit_card_titles();
+        if (kind_of(v) === "direct") {
+          player = document.createElement("video");
+          player.className = "video-player";
+          player.controls = true;
+          player.preload = "metadata";
+          player.setAttribute("aria-label", v.title || "Video");
+          var src = document.createElement("source");
+          src.src = v.url;
+          player.appendChild(src);
+        } else {
+          var emb = embed_from(v.url);
+          var url = emb.url || v.url;
+          var yt = youtube_id(url);
+          player = yt
+            ? youtube_poster(v, yt, url)
+            : embed_frame(url, v.title, false);
+        }
+
+        wrap.appendChild(player);
+        return wrap;
+      }
+
+      // 40px banner above the player: serial number, title, and the button that opens the video on its own site
+      function banner_node(v, serial) {
+        var bar = document.createElement("div");
+        bar.className = "card-banner";
+
+        var num = document.createElement("span");
+        num.className = "serial";
+        num.textContent = String(serial).padStart(2, "0");
+
+        var name = v.title || "Video " + serial;
+        var title = document.createElement("span");
+        title.className = "card-title";
+        title.textContent = name;
+        title.title = name;
+
+        var watch = document.createElement("a");
+        watch.className = "watch-btn";
+        watch.href = watch_url(v);
+        watch.target = "_blank";
+        watch.rel = "noopener";
+        watch.title = 'Open "' + name + '" in a new tab';
+        watch.innerHTML =
+          '<span>Watch<span class="watch-long"> on Platform</span></span>' +
+          '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg>';
+
+        bar.appendChild(num);
+        bar.appendChild(title);
+        bar.appendChild(watch);
+        return bar;
+      }
+
+      // A long title gets a smaller font until it fits on one line; if even the smallest is too wide, two small lines
+      function fit_card_titles() {
+        var sizes = [15, 14, 13, 12, 11, 10];
+        document.querySelectorAll(".card-title").forEach(function (el) {
+          el.classList.remove("two");
+          for (var i = 0; i < sizes.length; i++) {
+            el.style.fontSize = sizes[i] + "px";
+            if (el.scrollWidth <= el.clientWidth) return;
+          }
+          el.classList.add("two");
+          var small = [11, 10.5, 10, 9.5, 9];
+          for (var j = 0; j < small.length; j++) {
+            el.style.fontSize = small[j] + "px";
+            if (el.scrollHeight <= el.clientHeight + 1) return;
+          }
+        });
+      }
+
+      var fit_timer;
+      window.addEventListener("resize", function () {
+        clearTimeout(fit_timer);
+        fit_timer = setTimeout(fit_card_titles, 150);
       });
-  });
-</script>
-</body>
+
+      // Ads run in a sandboxed frame so ad code can never touch this page or the admin session.
+      function ad_node(ad) {
+        var bar = document.createElement("div");
+        bar.className = "ad-bar";
+        if (!ad) return bar;
+
+        var frame = document.createElement("iframe");
+        frame.className = "ad-frame";
+        frame.title = "Advertisement";
+        frame.loading = "lazy";
+        frame.setAttribute("scrolling", "no");
+        frame.setAttribute(
+          "sandbox",
+          "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin",
+        );
+
+        var code = String(ad.html).trim();
+        if (/^https?:\/\//i.test(code) && code.indexOf("<") === -1) {
+          frame.src = code;
+        } else {
+          frame.srcdoc =
+            '<!doctype html><html><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden">' +
+            code +
+            "</body></html>";
+        }
+        bar.appendChild(frame);
+        return bar;
+      }
+
+      function render() {
+        var list = current_list();
+        var pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+        page = Math.min(page, pages);
+        var result = fetch_page(list, cursor_for_page(list, page), PER_PAGE);
+
+        gallery.textContent = "";
+        if (!result.items.length) {
+          var empty = document.createElement("p");
+          empty.className = "empty";
+          empty.textContent = "No videos match your search.";
+          gallery.appendChild(empty);
+        }
+        result.items.forEach(function (v, i) {
+          var card = document.createElement("article");
+          card.className = "video-card";
+          card.appendChild(banner_node(v, all_videos.indexOf(v) + 1));
+          card.appendChild(player_node(v));
+          card.appendChild(ad_node(ads.length ? ads[i % ads.length] : null));
+          gallery.appendChild(card);
+        });
+
+        info.textContent =
+          list.length +
+          (using_samples ? " sample videos" : " videos") +
+          " - page " +
+          page +
+          " of " +
+          pages;
+        render_pager(pages);
+        fit_card_titles();
+      }
+
+      function page_button(label, target, disabled, current, name) {
+        var b = document.createElement("button");
+        b.className = "page-btn";
+        b.textContent = label;
+        b.disabled = disabled;
+        if (name) b.setAttribute("aria-label", name);
+        if (current) b.setAttribute("aria-current", "page");
+        b.addEventListener("click", function () {
+          page = target;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+        return b;
+      }
+
+      /* Prev, 1, pages around the current one, last, Next - gaps shown as "..." */
+      function render_pager(pages) {
+        pager.textContent = "";
+        pager.appendChild(
+          page_button("\u2039", page - 1, page === 1, false, "Previous page"),
+        );
+
+        var last = 0;
+        for (var n = 1; n <= pages; n++) {
+          if (n !== 1 && n !== pages && Math.abs(n - page) > 1) continue;
+          if (n - last > 1) {
+            var gap = document.createElement("span");
+            gap.className = "page-gap";
+            gap.textContent = "\u2026";
+            pager.appendChild(gap);
+          }
+          pager.appendChild(
+            page_button(String(n), n, false, n === page, "Page " + n),
+          );
+          last = n;
+        }
+
+        pager.appendChild(
+          page_button("\u203A", page + 1, page === pages, false, "Next page"),
+        );
+      }
+
+      var search_timer;
+      document.getElementById("search").addEventListener("input", function (e) {
+        clearTimeout(search_timer);
+        search_timer = setTimeout(function () {
+          query = e.target.value;
+          page = 1;
+          render();
+        }, 150);
+      });
+
+      /* =================================
+       THEME SELECTION (saved in this browser only)
+    ================================= */
+      var options = document.querySelectorAll(".theme-option");
+
+      function mark_theme() {
+        var current = document.documentElement.getAttribute("data-theme");
+        options.forEach(function (o) {
+          o.setAttribute(
+            "aria-pressed",
+            String(o.getAttribute("data-theme") === current),
+          );
+        });
+      }
+
+      options.forEach(function (o) {
+        o.addEventListener("click", function () {
+          var t = o.getAttribute("data-theme");
+          document.documentElement.setAttribute("data-theme", t);
+          try {
+            localStorage.setItem("vite_lite_theme", t);
+          } catch (e) {}
+          mark_theme();
+        });
+      });
+
+      
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && location.hash === "#themes")
+          location.hash = "";
+      });
+
+      /* =================================
+       VISITOR NUMBERS ("Active now" and "This month")
+       A web page cannot talk to MariaDB directly, so it calls the small web address that sits in front of it:
+           POST <database_url>/visit      body: visitor=<random id of this browser>
+           -> { "active": 12, "monthly": 3480 }
+       The server stores the visitor and the time, then answers with both numbers
+       (active = seen in the last ~90 seconds, monthly = different visitors this month).
+       The address comes from sites.json (admin panel, Site title tab) or ViteLite_CONFIG.stats.database_url.
+       The request is a "simple" one, so the server only has to send Access-Control-Allow-Origin.
+    ================================= */
+      var stat_active = $("stat_active");
+      var stat_monthly = $("stat_monthly");
+      var stats_timer = null;
+      var stats_listening = false;
+
+      function visitor_id() {
+        var id = "";
+        try {
+          id = localStorage.getItem("vite_lite_visitor") || "";
+        } catch (e) {}
+        if (!id) {
+          id =
+            window.crypto && crypto.randomUUID
+              ? crypto.randomUUID().replace(/-/g, "")
+              : String(Date.now()) + Math.random().toString(36).slice(2, 10);
+          try {
+            localStorage.setItem("vite_lite_visitor", id);
+          } catch (e) {}
+        }
+        return id;
+      }
+
+      function stats_base() {
+        var d = (extension && extension.draft()) || server_data;
+        return (
+          clean_url(d.site.database_url) ||
+          clean_url(ViteLite_CONFIG.stats.database_url)
+        );
+      }
+
+      function show_numbers(s) {
+        if (s && isFinite(s.active) && isFinite(s.monthly)) {
+          stat_active.textContent = Number(s.active).toLocaleString();
+          stat_monthly.textContent = Number(s.monthly).toLocaleString();
+        }
+      }
+
+      // A visitor page sends  POST <address>/visit  (counts this visitor, answers with both numbers).
+      // The admin page only reads  GET <address>/stats  so the admin never adds to the numbers.
+      function refresh_stats() {
+        var base = stats_base();
+        if (!base || document.hidden) return;
+        var counting = !extension;
+        var request = counting
+          ? fetch(base + "/visit", {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: "visitor=" + encodeURIComponent(visitor_id()),
+              cache: "no-store",
+              credentials: "omit",
+            })
+          : fetch(base + "/stats", { cache: "no-store", credentials: "omit" });
+
+        request
+          .then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then(show_numbers)
+          .catch(function () {
+            /* keep the last numbers when the address cannot be reached */
+          });
+      }
+
+      // When a visitor closes the page, tell the server at once instead of waiting for the time-out
+      function leave_stats() {
+        var base = stats_base();
+        if (!base || extension || !navigator.sendBeacon) return;
+        try {
+          navigator.sendBeacon(
+            base + "/leave",
+            new Blob(["visitor=" + encodeURIComponent(visitor_id())], {
+              type: "application/x-www-form-urlencoded",
+            }),
+          );
+        } catch (e) {}
+      }
+
+      function start_stats() {
+        clearInterval(stats_timer);
+        stats_timer = null;
+        var tip = "";
+
+        if (stats_base()) {
+          refresh_stats();
+          stats_timer = setInterval(
+            refresh_stats,
+            ViteLite_CONFIG.stats.refresh_ms,
+          );
+          if (!stats_listening) {
+            stats_listening = true;
+            document.addEventListener("visibilitychange", function () {
+              if (!document.hidden) refresh_stats();
+            });
+            window.addEventListener("pagehide", leave_stats);
+          }
+        } else {
+          tip = "Visitor statistics are not connected yet";
+          stat_active.textContent = stat_monthly.textContent = "--";
+          console.warn(
+            "ViteLite: visitor numbers are off. Set the database URL in the admin panel (Site title tab).",
+          );
+        }
+        var dev =
+          !location.hostname ||
+          /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname);
+        document.querySelectorAll(".stat-label").forEach(function (l, i) {
+          l.textContent =
+            !stats_base() && dev
+              ? "Not set"
+              : i === 0
+                ? "Active now"
+                : "This month";
+        });
+        document.querySelectorAll(".stat").forEach(function (b) {
+          b.title = tip;
+        });
+      }
+
+      
+      /* =================================
+       START
+    ================================= */
+      if (
+        window.matchMedia &&
+        matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        var title_svg = document.querySelector(".brand-title");
+        title_svg.setCurrentTime(7); // the "full" moment of the loop
+        title_svg.pauseAnimations();
+      }
+      mark_theme();
+      if (extension) extension.start();
+      load_data().then(function () {
+        if (extension) extension.ready();
+        apply_data();
+        render();
+        start_stats();
+        if (extension) extension.after();
+        if (document.fonts && document.fonts.ready)
+          document.fonts.ready.then(function () {
+            fit_title();
+            fit_card_titles();
+          });
+      });
+    </script>
+  </body>
 </html>
