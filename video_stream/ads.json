@@ -1,0 +1,10 @@
+{
+  "ads": [
+    {
+      "id": 1,
+      "name": "Ads",
+      "html": "<script>\n  atOptions = {\n    'key' : '0e5334affec07316e853172b55388b22',\n    'format' : 'iframe',\n    'height' : 50,\n    'width' : 320,\n    'params' : {}\n  };\n</script>\n<script data-cfasync=\"false\" src=\"https://bicea.org/22/0e5334affec07316e853172b55388b22\"></script>",
+      "enabled": true
+    }
+  ]
+}
