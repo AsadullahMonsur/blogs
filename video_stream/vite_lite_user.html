@@ -3,20 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hava - the House of Java</title>
+    <title>ViteLite - the Video Site Link Exporter</title>
 
     <!-- Apply saved theme before first paint (no flash) -->
     <script>
       try {
-        var t = localStorage.getItem("hava_theme");
+        var t = localStorage.getItem("vite_lite_theme");
         if (t) document.documentElement.setAttribute("data-theme", t);
       } catch (e) {}
     </script>
 
     <style>
       /* =================================
-       GLOBAL VARIABLES - SIZE, SPACING, MOTION
-    ================================= */
+           GLOBAL VARIABLES - SIZE, SPACING, MOTION
+        ================================= */
 
       :root {
         --card-width: 475px;
@@ -46,9 +46,9 @@
       }
 
       /* =================================
-       THEMES - COLOR VARIABLES ONLY
-       (attribute selectors, so a theme button can preview its own theme)
-    ================================= */
+           THEMES - COLOR VARIABLES ONLY
+           (attribute selectors, so a theme button can preview its own theme)
+        ================================= */
 
       :root,
       [data-theme="dark"] {
@@ -148,8 +148,8 @@
       }
 
       /* =================================
-       GLOBAL RESET
-    ================================= */
+           GLOBAL RESET
+        ================================= */
 
       * {
         box-sizing: border-box;
@@ -190,8 +190,8 @@
       }
 
       /* =================================
-       ANIMATED BACKGROUND (CSS only)
-    ================================= */
+           ANIMATED BACKGROUND (CSS only)
+        ================================= */
 
       .bg {
         position: fixed;
@@ -261,9 +261,9 @@
       }
 
       /* =================================
-       TOP BAR - ALWAYS VISIBLE (96px)
-       Desktop: brand | search | stats | actions
-    ================================= */
+           TOP BAR - ALWAYS VISIBLE (96px)
+           Desktop: brand | search | stats | actions
+        ================================= */
 
       .top-bar {
         position: fixed;
@@ -311,9 +311,9 @@
       }
 
       /* ---- Animated title (SVG, not a link) ----
-       Endless 11 second loop: the outline is written, liquid rises and fills the letters,
-       holds, drains, the outline is un-written, then it starts again (SMIL).
-       Without SMIL support the letters simply show filled. */
+           Endless 11 second loop: the outline is written, liquid rises and fills the letters,
+           holds, drains, the outline is un-written, then it starts again (SMIL).
+           Without SMIL support the letters simply show filled. */
 
       .brand {
         grid-area: brand;
@@ -475,8 +475,8 @@
       }
 
       /* =================================
-       VIDEO GALLERY (cards rendered by script, 20 per page)
-    ================================= */
+           VIDEO GALLERY (cards rendered by script, 20 per page)
+        ================================= */
 
       .video-gallery {
         width: 100%;
@@ -696,8 +696,8 @@
       }
 
       /* =================================
-       FOOTER - ALWAYS VISIBLE, CURSOR PAGINATION
-    ================================= */
+           FOOTER - ALWAYS VISIBLE, CURSOR PAGINATION
+        ================================= */
 
       .site-footer {
         position: fixed;
@@ -767,8 +767,8 @@
       }
 
       /* =================================
-       OVERLAY PAGES: themes (#themes), admin sign in, admin panel
-    ================================= */
+           OVERLAY PAGES: themes (#themes), admin sign in, admin panel
+        ================================= */
 
       .overlay {
         position: fixed;
@@ -872,9 +872,9 @@
 
       
       /* =================================
-       TABLET (640px - 1023px)
-       row 1: brand | stats | actions     row 2: search
-    ================================= */
+           TABLET (640px - 1023px)
+           row 1: brand | stats | actions     row 2: search
+        ================================= */
 
       @media (max-width: 1023px) {
         :root {
@@ -943,9 +943,9 @@
       }
 
       /* =================================
-       PHONE (up to 639px)
-       row 1: brand | actions     row 2: search | stats
-    ================================= */
+           PHONE (up to 639px)
+           row 1: brand | actions     row 2: search | stats
+        ================================= */
 
       @media (max-width: 639px) {
         .top-bar {
@@ -1019,7 +1019,7 @@
   </head>
 
   <body>
-<script type="application/json" id="hava_embedded" th:inline="none">{"videos":[{"id":1,"title":"Fire of water","url":"https://www.youtube.com/embed/W4YepOtPh2Q","type":"embed"},{"id":2,"title":"Slam hard in","url":"https://rutube.ru/play/embed/05caed26e9f21efd388852b8d6df2088/","type":"embed"},{"id":3,"title":"Pov cetral zone","url":"https://rumble.com/embed/v7h5aua/?pub=4","type":"embed"}],"ads":[{"id":1,"name":"Ads","html":"\u003cscript>\n  atOptions = {\n    'key' : '0e5334affec07316e853172b55388b22',\n    'format' : 'iframe',\n    'height' : 50,\n    'width' : 320,\n    'params' : {}\n  };\n\u003c/script>\n\u003cscript data-cfasync=\"false\" src=\"https://bicea.org/22/0e5334affec07316e853172b55388b22\">\u003c/script>","enabled":true}],"site":{"title":"Hava - the House of Java","database_url":"","page_file":"hava_user.html"}}</script>
+<script type="application/json" id="vite_lite_embedded" th:inline="none">{"videos":[{"id":1,"title":"Farts","url":"https://www.youtube.com/embed/H6EceDF5ltc?si=nOwjZBiYBeJVAB2A","type":"embed"},{"id":2,"title":"Slams","url":"https://www.youtube.com/embed/SJmBEVVhdEA?si=gi0xdw2HJ6vi23nJ","type":"embed"},{"id":3,"title":"Dhoro Shekih Mujib, Pitau Jia","url":"https://www.youtube.com/embed/U2uB0NYqGas?si=6D5hgMDaiVb3BlXN","type":"embed"}],"ads":[{"id":1,"name":"Ads","html":"\u003cscript>\n  atOptions = {\n    'key' : '0e5334affec07316e853172b55388b22',\n    'format' : 'iframe',\n    'height' : 50,\n    'width' : 320,\n    'params' : {}\n  };\n\u003c/script>\n\u003cscript data-cfasync=\"false\" src=\"https://bicea.org/22/0e5334affec07316e853172b55388b22\">\u003c/script>","enabled":true}],"site":{"title":"ViteLite - the Video Site Link Exporter","database_url":"http://160.250.222.211:7653/api/sites/ygtrqpK99WL4PUyHoN4bwA","page_file":"vite_lite_user.html"}}</script>
 
     <!-- ANIMATED BACKGROUND -->
     <div class="bg" aria-hidden="true"><div class="bg-grid"></div></div>
@@ -1029,8 +1029,12 @@
 ================================= -->
     <header class="top-bar">
       <!-- Animated title: letters are outlined, then liquid rises and fills them. Not clickable.
-       The words come from the Site tab of the admin panel (site.json). -->
-      <div class="brand" role="img" aria-label="Hava - the House of Java">
+         The words come from the Site tab of the admin panel (site.json). -->
+      <div
+        class="brand"
+        role="img"
+        aria-label="ViteLite - the Video Site Link Exporter"
+      >
         <svg
           class="brand-title"
           viewBox="0 0 236 58"
@@ -1066,7 +1070,7 @@
                 font-weight="800"
                 style="font-family: var(--font-main)"
               >
-                Hava
+                ViteLite
               </text>
               <text
                 data-part="sub"
@@ -1077,7 +1081,7 @@
                 letter-spacing="2.6"
                 style="font-family: var(--font-main)"
               >
-                the House of Java
+                the Video Site Link Exporter
               </text>
             </clipPath>
           </defs>
@@ -1094,7 +1098,7 @@
             stroke-dasharray="260"
             stroke-dashoffset="0"
           >
-            Hava
+            ViteLite
             <animate
               attributeName="stroke-dashoffset"
               values="260; 0; 0; -260; -260"
@@ -1117,7 +1121,7 @@
             stroke-dasharray="90"
             stroke-dashoffset="0"
           >
-            the House of Java
+            the Video Site Link Exporter
             <animate
               attributeName="stroke-dashoffset"
               values="90; 0; 0; -90; -90"
@@ -1205,7 +1209,7 @@
         />
       </div>
 
-      <!-- Live numbers: see HAVA_CONFIG.stats. Shows -- until a database is connected. -->
+      <!-- Live numbers: see ViteLite_CONFIG.stats. Shows -- until a database is connected. -->
       <div class="stats" aria-live="polite">
         <div class="stat" title="Active now">
           <span class="stat-value"
@@ -1283,14 +1287,14 @@
 
     <script>
       /* =================================
-     CONFIG - everything you may want to change
-  ================================= */
-      var HAVA_CONFIG = {
+       CONFIG - everything you may want to change
+    ================================= */
+      var ViteLite_CONFIG = {
         
         // Folder with the published files: video.json, ads.json and sites.json.
-        //   hava_admin reads them from  '/video_stream/'  (site root; Spring Boot: static/video_stream/)
-        //   hava_user  reads them from its own folder  './'  (set automatically when the page is created)
-        data_folder: "/video_stream/",
+        //   vite_lite_admin reads them from  '/video_stream/'  (site root; Spring Boot: static/video_stream/)
+        //   vite_lite_user  reads them from its own folder  './'  (set automatically when the page is created)
+        data_folder: './',
         data_fallbacks: ["/video_stream/"], // tried next when the first folder has no files
         per_page: 20,
 
@@ -1312,13 +1316,13 @@
       });
 
       /* =================================
-     DATA FILES (made by hava_admin, read from the video_stream folder)
-     video.json -> { "videos": [ { "id": 1, "title": "...", "url": "...", "type": "direct" or "embed" } ] }
-     ads.json   -> { "ads": [ { "id": 1, "name": "...", "html": "ad code or https:// link", "enabled": true } ] }
-     sites.json -> { "title": "Hava - the House of Java", "database_url": "https://...", "page_file": "hava_user.html" }
-     No video published -> 4 samples are shown. One or more -> samples disappear.
-  ================================= */
-      var DEFAULT_TITLE = "Hava - the House of Java";
+       DATA FILES (made by vite_lite_admin, read from the video_stream folder)
+       video.json -> { "videos": [ { "id": 1, "title": "...", "url": "...", "type": "direct" or "embed" } ] }
+       ads.json   -> { "ads": [ { "id": 1, "name": "...", "html": "ad code or https:// link", "enabled": true } ] }
+       sites.json -> { "title": "ViteLite - the Video Site Link Exporter", "database_url": "https://...", "page_file": "vite_lite_user.html" }
+       No video published -> 4 samples are shown. One or more -> samples disappear.
+    ================================= */
+      var DEFAULT_TITLE = "ViteLite - the Video Site Link Exporter";
       var FILES = { videos: "video.json", ads: "ads.json", site: "sites.json" };
 
       var all_videos = [];
@@ -1330,7 +1334,7 @@
         site: {
           title: DEFAULT_TITLE,
           database_url: "",
-          page_file: "hava_user.html",
+          page_file: "vite_lite_user.html",
         },
       };
       var extension = null; // plug-in point, used only by the admin page
@@ -1352,8 +1356,8 @@
       // Looks in the data folder first, then in the fallback folders
       // (for example when the page is served from a different path than the folder)
       function load_file(name) {
-        var folders = [HAVA_CONFIG.data_folder].concat(
-          HAVA_CONFIG.data_fallbacks || [],
+        var folders = [ViteLite_CONFIG.data_folder].concat(
+          ViteLite_CONFIG.data_fallbacks || [],
         );
         folders = folders.filter(function (f, i) {
           return folders.indexOf(f) === i;
@@ -1365,10 +1369,10 @@
         }, Promise.resolve(null));
       }
 
-      // The visitor page made by hava_admin carries a copy of the data. It is used for any file that
+      // The visitor page made by vite_lite_admin carries a copy of the data. It is used for any file that
       // cannot be read, for example when the page is opened straight from disk.
       function read_embedded() {
-        var el = document.getElementById("hava_embedded");
+        var el = document.getElementById("vite_lite_embedded");
         if (!el) return null;
         try {
           return JSON.parse(el.textContent);
@@ -1400,7 +1404,7 @@
           .replace(/\.html?$/, "")
           .replace(/[^a-z0-9_-]+/g, "_")
           .replace(/^_+|_+$/g, "");
-        return (f || "hava_user") + ".html";
+        return (f || "vite_lite_user") + ".html";
       }
 
       function normalize(d) {
@@ -1474,7 +1478,7 @@
             }
             if (used)
               console.info(
-                "Hava: some files could not be read, so the copy saved inside this page is used.",
+                "ViteLite: some files could not be read, so the copy saved inside this page is used.",
               );
           }
           var v =
@@ -1519,9 +1523,9 @@
       }
 
       /* =================================
-     SITE TITLE (animated title in the top bar)
-     "Main - subtitle": the part before " - " is the big word, the rest is the small line
-  ================================= */
+       SITE TITLE (animated title in the top bar)
+       "Main - subtitle": the part before " - " is the big word, the rest is the small line
+    ================================= */
       function split_title(t) {
         var i = t.indexOf(" - ");
         return i > -1
@@ -1534,7 +1538,7 @@
           t
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, "_")
-            .replace(/^_+|_+$/g, "") || "hava"
+            .replace(/^_+|_+$/g, "") || "vite_lite"
         );
       }
 
@@ -1592,11 +1596,11 @@
       }
 
       /* =================================
-     CURSOR PAGINATION
-     A page is "the items after this cursor (last id of the previous page)".
-     A future server API can replace fetch_page() with ?cursor=...&limit=...
-  ================================= */
-      var PER_PAGE = HAVA_CONFIG.per_page;
+       CURSOR PAGINATION
+       A page is "the items after this cursor (last id of the previous page)".
+       A future server API can replace fetch_page() with ?cursor=...&limit=...
+    ================================= */
+      var PER_PAGE = ViteLite_CONFIG.per_page;
       var page = 1;
       var query = "";
 
@@ -1660,8 +1664,8 @@
       }
 
       /* =================================
-     RENDER CARDS
-  ================================= */
+       RENDER CARDS
+    ================================= */
       var gallery = document.getElementById("gallery");
       var pager = document.getElementById("pager");
       var info = document.getElementById("footer_info");
@@ -2120,8 +2124,8 @@
       });
 
       /* =================================
-     THEME SELECTION (saved in this browser only)
-  ================================= */
+       THEME SELECTION (saved in this browser only)
+    ================================= */
       var options = document.querySelectorAll(".theme-option");
 
       function mark_theme() {
@@ -2139,7 +2143,7 @@
           var t = o.getAttribute("data-theme");
           document.documentElement.setAttribute("data-theme", t);
           try {
-            localStorage.setItem("hava_theme", t);
+            localStorage.setItem("vite_lite_theme", t);
           } catch (e) {}
           mark_theme();
         });
@@ -2152,15 +2156,15 @@
       });
 
       /* =================================
-     VISITOR NUMBERS ("Active now" and "This month")
-     A web page cannot talk to MariaDB directly, so it calls the small web address that sits in front of it:
-         POST <database_url>/visit      body: visitor=<random id of this browser>
-         -> { "active": 12, "monthly": 3480 }
-     The server stores the visitor and the time, then answers with both numbers
-     (active = seen in the last ~90 seconds, monthly = different visitors this month).
-     The address comes from sites.json (admin panel, Site title tab) or HAVA_CONFIG.stats.database_url.
-     The request is a "simple" one, so the server only has to send Access-Control-Allow-Origin.
-  ================================= */
+       VISITOR NUMBERS ("Active now" and "This month")
+       A web page cannot talk to MariaDB directly, so it calls the small web address that sits in front of it:
+           POST <database_url>/visit      body: visitor=<random id of this browser>
+           -> { "active": 12, "monthly": 3480 }
+       The server stores the visitor and the time, then answers with both numbers
+       (active = seen in the last ~90 seconds, monthly = different visitors this month).
+       The address comes from sites.json (admin panel, Site title tab) or ViteLite_CONFIG.stats.database_url.
+       The request is a "simple" one, so the server only has to send Access-Control-Allow-Origin.
+    ================================= */
       var stat_active = $("stat_active");
       var stat_monthly = $("stat_monthly");
       var stats_timer = null;
@@ -2169,7 +2173,7 @@
       function visitor_id() {
         var id = "";
         try {
-          id = localStorage.getItem("hava_visitor") || "";
+          id = localStorage.getItem("vite_lite_visitor") || "";
         } catch (e) {}
         if (!id) {
           id =
@@ -2177,7 +2181,7 @@
               ? crypto.randomUUID().replace(/-/g, "")
               : String(Date.now()) + Math.random().toString(36).slice(2, 10);
           try {
-            localStorage.setItem("hava_visitor", id);
+            localStorage.setItem("vite_lite_visitor", id);
           } catch (e) {}
         }
         return id;
@@ -2187,33 +2191,56 @@
         var d = (extension && extension.draft()) || server_data;
         return (
           clean_url(d.site.database_url) ||
-          clean_url(HAVA_CONFIG.stats.database_url)
+          clean_url(ViteLite_CONFIG.stats.database_url)
         );
       }
 
+      function show_numbers(s) {
+        if (s && isFinite(s.active) && isFinite(s.monthly)) {
+          stat_active.textContent = Number(s.active).toLocaleString();
+          stat_monthly.textContent = Number(s.monthly).toLocaleString();
+        }
+      }
+
+      // A visitor page sends  POST <address>/visit  (counts this visitor, answers with both numbers).
+      // The admin page only reads  GET <address>/stats  so the admin never adds to the numbers.
       function refresh_stats() {
         var base = stats_base();
         if (!base || document.hidden) return;
-        fetch(base + "/visit", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: "visitor=" + encodeURIComponent(visitor_id()),
-          cache: "no-store",
-          credentials: "omit",
-        })
+        var counting = !extension;
+        var request = counting
+          ? fetch(base + "/visit", {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded" },
+              body: "visitor=" + encodeURIComponent(visitor_id()),
+              cache: "no-store",
+              credentials: "omit",
+            })
+          : fetch(base + "/stats", { cache: "no-store", credentials: "omit" });
+
+        request
           .then(function (r) {
             if (!r.ok) throw new Error("HTTP " + r.status);
             return r.json();
           })
-          .then(function (s) {
-            if (s && isFinite(s.active) && isFinite(s.monthly)) {
-              stat_active.textContent = Number(s.active).toLocaleString();
-              stat_monthly.textContent = Number(s.monthly).toLocaleString();
-            }
-          })
+          .then(show_numbers)
           .catch(function () {
             /* keep the last numbers when the address cannot be reached */
           });
+      }
+
+      // When a visitor closes the page, tell the server at once instead of waiting for the time-out
+      function leave_stats() {
+        var base = stats_base();
+        if (!base || extension || !navigator.sendBeacon) return;
+        try {
+          navigator.sendBeacon(
+            base + "/leave",
+            new Blob(["visitor=" + encodeURIComponent(visitor_id())], {
+              type: "application/x-www-form-urlencoded",
+            }),
+          );
+        } catch (e) {}
       }
 
       function start_stats() {
@@ -2225,19 +2252,20 @@
           refresh_stats();
           stats_timer = setInterval(
             refresh_stats,
-            HAVA_CONFIG.stats.refresh_ms,
+            ViteLite_CONFIG.stats.refresh_ms,
           );
           if (!stats_listening) {
             stats_listening = true;
             document.addEventListener("visibilitychange", function () {
               if (!document.hidden) refresh_stats();
             });
+            window.addEventListener("pagehide", leave_stats);
           }
         } else {
           tip = "Visitor statistics are not connected yet";
           stat_active.textContent = stat_monthly.textContent = "--";
           console.warn(
-            "Hava: visitor numbers are off. Set the database URL in the admin panel (Site title tab).",
+            "ViteLite: visitor numbers are off. Set the database URL in the admin panel (Site title tab).",
           );
         }
         var dev =
@@ -2258,8 +2286,8 @@
 
       
       /* =================================
-     START
-  ================================= */
+       START
+    ================================= */
       if (
         window.matchMedia &&
         matchMedia("(prefers-reduced-motion: reduce)").matches
